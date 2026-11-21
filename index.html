@@ -4102,6 +4102,12 @@ function updateMusic67(){if(!SANDBOX25||!audio||!audioMix9)return;preloadVoices7
  if(!music67.bus){music67.bus=audio.createGain();music67.bus.gain.value=0;music67.bus.connect(audioMix9);}
  const g=music67.bus.gain,now=audio.currentTime;if(want!==music67.on){g.cancelScheduledValues(now);g.setValueAtTime(g.value,now);g.linearRampToValueAtTime(want?.5:0,now+.6);music67.on=want;if(want)music67.next=now+.05;}
  if(!want)return;const boss=(counters[101]|0)===1,level=boss?2:((playerValues[24]||0)>60||(counters[53]|0)>40?1:0),bpm=boss?150:132,eighth=30/bpm;
+ // Audio time keeps running across a render stall. Advance the score without allocating expired nodes.
+ if(music67.next<now){
+  let skipped=Math.floor((now-music67.next)/eighth),next=music67.next+skipped*eighth;
+  if(now-next>1e-9){skipped++;next+=eighth;}
+  music67.step+=skipped;music67.next=Math.max(now,next);
+ }
  const bass=[0,0,3,0,5,3,0,-2,0,0,3,0,7,5,3,2],lead=[12,12,15,14,10,10,12,7],E2=82.41;
  while(music67.next<now+.25){const t=music67.next,s=music67.step%16;
   music67Note(t,'sawtooth',E2*Math.pow(2,bass[s]/12),eighth*.9,.16);music67Note(t,'square',E2*2*Math.pow(2,bass[s]/12),eighth*.5,.025);

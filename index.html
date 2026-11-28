@@ -4156,6 +4156,48 @@ function gearLabel14(n){const b=playerValues[L13.upgrades]|0;if(n===3&&SANDBOX25
 const GUN12=[{clip:30,reserve:180,rate:.098,reload:1.8},{clip:8,reserve:48,rate:.69,reload:.48},{clip:15,reserve:9999,rate:.21,reload:1.15}];
 const L12={gear:2220,mag:2224,reserve:2228,items:2232,ack:2236,flags:2240,reload:2244,heal:2248,events:2252,edges:2256,extraShot:2260,throw:2276,throwFrom:2280,pipes:2284,pipeStarts:2348,flights:2412,flightStarts:2476,stateFloats:2540};
 const input12={selected:0,lastGun:0,previous:2,seq:1,attack:0,reload:0,release:0,blocked:false,throwable:3,wheelAt:-Infinity,drag:0,order:0,cancel:0};
+// Experimental solo P1 for the standard Xbox-style mapping. Keep the session's
+// first slot rather than silently handing control to another connected pad.
+const P1_PAD=params.has('p1pad')&&!params.has('host')&&!params.has('join');
+const padP1={index:null,id:'',armed:false,mx:0,my:0,use:false,fire:false,a:false,menu:false};
+function clearP1Pad(){padP1.armed=padP1.use=padP1.fire=padP1.a=padP1.menu=false;padP1.mx=padP1.my=0;}
+function stopP1Pad(){
+ if(padP1.fire&&!mouse.left&&!mouse.right){input12.release++;input12.cancel=input12.attack;input12.blocked=false;}
+ clearP1Pad();
+}
+function pauseInput12(){if(settings.tactical){settings.tactical=false;}else if(settings.help){settings.help=false;settings.paused=!helpResume;}else settings.paused=!settings.paused;cancelInput12();}
+function stickP1(x,y){
+ x=Number.isFinite(x)?Math.max(-1,Math.min(1,x)):0;y=Number.isFinite(y)?Math.max(-1,Math.min(1,y)):0;
+ const n=Math.hypot(x,y);return n<=.25?[0,0]:[x/n*Math.min(1,(n-.25)/.75),y/n*Math.min(1,(n-.25)/.75)];
+}
+function pollP1Pad(){
+ if(!P1_PAD||startup93?.state.status!=='ready')return;
+ if(document.hidden||!document.hasFocus()){stopP1Pad();return;}
+ let g;
+ try{
+  const pads=Array.from(navigator.getGamepads?.()||[]);
+  g=padP1.index===null?pads.find(p=>p?.connected&&p.mapping==='standard'&&Number.isInteger(p.index)):pads[padP1.index];
+ }catch(e){stopP1Pad();return;}
+ if(!g?.connected||g.mapping!=='standard'||(padP1.index!==null&&(g.index!==padP1.index||g.id!==padP1.id))){stopP1Pad();return;}
+ if(padP1.index===null){padP1.index=g.index;padP1.id=g.id;}
+ const [mx,my]=stickP1(g.axes?.[0],g.axes?.[1]),[ax,ay]=stickP1(g.axes?.[2],g.axes?.[3]);
+ const hot=i=>!!g.buttons?.[i]?.pressed||(Number(g.buttons?.[i]?.value)||0)>.5;
+ const a=hot(0),menu=hot(9),fire=hot(7);
+ if(!padP1.armed){if(!(mx||my||ax||ay||a||menu||fire))padP1.armed=true;return;}
+ const aEdge=a&&!padP1.a,menuEdge=menu&&!padP1.menu;padP1.a=a;padP1.menu=menu;
+ if(menuEdge&&settings.started){pauseInput12();return;}
+ if(aEdge&&!settings.started&&!completedBoundary15&&!seedRequested&&playerValues[464]<=.5&&!settings.help&&!settings.tactical){settings.paused=false;settings.started=true;enableAudio();cancelInput12();return;}
+ if(!settings.started||settings.paused||settings.help||settings.tactical||playerValues[464]>.5||playerValues[67]>0){
+  padP1.mx=padP1.my=0;padP1.use=false;
+  if(padP1.fire){if(!mouse.left&&!mouse.right){input12.release++;input12.cancel=input12.attack;input12.blocked=false;}padP1.fire=false;}
+  return;
+ }
+ padP1.mx=mx;padP1.my=-my;padP1.use=a;
+ if(ax||ay){mouse.x=.5+.4*ax;mouse.y=.5+.4*ay;}
+ if(fire&&!padP1.fire&&!mouse.left)input12.attack++;
+ if(!fire&&padP1.fire&&!mouse.left&&!mouse.right){input12.release++;input12.blocked=false;}
+ padP1.fire=fire;
+}
 let audioShot12=0,audioReload12=0,audioShove12=0,audioReloadStart102=0;
 function gearAvailable12(n){return n<3||playerValues[L12.items+n-3]>0;}
 function selectGear12(n){
@@ -4165,7 +4207,7 @@ function selectGear12(n){
  if(n===input12.selected)return;
  input12.previous=input12.selected;input12.selected=n;input12.seq++;
  if(n<3)input12.lastGun=n;if(n===3||n===4)input12.throwable=n;
- input12.blocked=mouse.left||mouse.right;
+ input12.blocked=mouse.left||mouse.right||padP1.fire;
 }
 function cycleGear12(dir){for(let k=1;k<=6;k++){let n=(input12.selected+dir*k+12)%6;if(gearAvailable12(n)){selectGear12(n);break;}}}
 function throwable12(){let n=input12.selected===3?4:input12.selected===4?3:input12.throwable;if(!gearAvailable12(n))n=n===3?4:3;selectGear12(n);}
@@ -4173,13 +4215,13 @@ function syncGear12(){
  if(playerValues[L12.ack]>=input12.seq){input12.selected=Math.round(playerValues[L12.gear]);input12.lastGun=Math.round(playerValues[L12.gear+1]);input12.previous=Math.round(playerValues[L12.gear+2]);}
 }
 function resetGear12(){Object.assign(input12,{selected:0,lastGun:0,previous:2,seq:1,attack:0,reload:0,release:0,blocked:false,throwable:3,wheelAt:-Infinity,drag:0,order:0,cancel:0});audioShot12=audioReload12=audioShove12=audioReloadStart102=0;}
-function cancelInput12(){keys.clear();mouse.left=mouse.right=mouse.middle=false;input12.release++;input12.cancel=input12.attack;input12.blocked=false;}
+function cancelInput12(){keys.clear();mouse.left=mouse.right=mouse.middle=false;input12.release++;input12.cancel=input12.attack;input12.blocked=false;if(P1_PAD)clearP1Pad();}
 function pointerButtons12(e){
  if(stopped||(startup93&&startup93.state.status!=='ready'))return;
  const left=!!(e.buttons&1),right=!!(e.buttons&2),was=mouse.left||mouse.right;
- if(left&&!mouse.left){input12.attack++;}
+ if(left&&!mouse.left&&!padP1.fire){input12.attack++;}
  mouse.left=left;mouse.right=right;mouse.middle=!!(e.buttons&4);
- if(was&&!left&&!right){input12.release++;input12.blocked=false;}
+ if(was&&!left&&!right&&!padP1.fire){input12.release++;input12.blocked=false;}
 }
 
 // Dev/practice keys (L lab, T demo, F6 population) only with ?dev or ?lab; they disable saving.
@@ -4225,7 +4267,7 @@ function bindInput(){
    case 'KeyT':if(!DEV_KEYS25)break;settings.practice=true;settings.demo=!settings.demo;settings.started=true;break;
    case 'Tab':settings.tactical=!settings.tactical;cancelInput12();break;
    case 'F3':e.preventDefault();settings.stats=!settings.stats;break;
-   case 'Escape':if(settings.tactical){settings.tactical=false;}else if(settings.help){settings.help=false;settings.paused=!helpResume;}else settings.paused=!settings.paused;cancelInput12();break;
+   case 'Escape':pauseInput12();break;
    case 'Backspace':e.preventDefault();if(!retryBoundary16())resetRequested=true;cancelInput12();break;
    case 'F1':e.preventDefault();settings.hideUI=!settings.hideUI;break;
    case 'Delete':clearBloodRequested=true;break;
@@ -4237,6 +4279,7 @@ function bindInput(){
  window.addEventListener('keyup',e=>keys.delete(e.code));
  window.addEventListener('blur',()=>{cancelInput12();settings.paused=true;});
  document.addEventListener('visibilitychange',()=>{if(document.hidden){settings.paused=true;cancelInput12();}});
+ if(P1_PAD)window.addEventListener('gamepaddisconnected',e=>{if(e.gamepad?.index===padP1.index)stopP1Pad();});
 }
 
 let meshDirtyChunks,meshArgs,faceOccupiedChunks,navArgs;
@@ -4347,7 +4390,7 @@ function relaxNav(enc,iterations,first,lastBatch){
  if(!lastBatch){enc.clearBuffer(navArgs,0,4);pass(enc,'navCheck',bindings.navCheck,Math.ceil(NAV_SIZE/64),stamp(null,7));}
 }
 function reset(){runEpoch16++;resetAudio9();lastMasonry7=lastDoor7=0;nextPipeBeep=lastPipeExplosion=lastGrenadeExplosion=0;pendingPipeBomb=pendingGrenade=pendingDash=0;toolHint='';toolHintUntil=0;settings.help=false;diagnostics.audio.pipeBeeps=0;
- pendingChoice=0;keys.clear();mouse.left=mouse.right=mouse.middle=false;lastBannerSound=0;
+ pendingChoice=0;keys.clear();mouse.left=mouse.right=mouse.middle=false;if(P1_PAD)clearP1Pad();lastBannerSound=0;
  device.queue.writeBuffer(W,0,world.blocks);device.queue.writeBuffer(O,0,world.occ);device.queue.writeBuffer(Props,0,world.props);device.queue.writeBuffer(Groups,0,world.groups);
  device.queue.writeBuffer(Chunks,0,world.chunks);
  // Destruction removes cells, not their owning pages. Refresh this list only on reset/reseed.
@@ -4639,7 +4682,7 @@ function questHUD65(k,terminal=false){const q=quest65;if(q.world!==world||q.epoc
 // Player two joins the first time IJKL or a gamepad stick moves; a green P2 tag rides over bot 1 and a banner announces it.
 const p2_65={on:false,at:-9};
 function p2Input65(){let x=(keys.has('KeyL')?1:0)-(keys.has('KeyJ')?1:0),y=(keys.has('KeyI')?1:0)-(keys.has('KeyK')?1:0);
- try{const pads=navigator.getGamepads?[...navigator.getGamepads()]:[];const g=pads.find(p=>p&&p.connected);if(g){const ax=g.axes[0]||0,ay=g.axes[1]||0;if(Math.hypot(ax,ay)>.25){x=ax;y=-ay;}}}catch(e){}
+ if(!P1_PAD)try{const pads=navigator.getGamepads?[...navigator.getGamepads()]:[];const g=pads.find(p=>p&&p.connected);if(g){const ax=g.axes[0]||0,ay=g.axes[1]||0;if(Math.hypot(ax,ay)>.25){x=ax;y=-ay;}}}catch(e){}
  if(time-net65.remote.at<.5&&(net65.remote.x||net65.remote.y)){x=net65.remote.x;y=net65.remote.y;}
  if((x||y)&&!p2_65.on){p2_65.on=true;p2_65.at=time;announce65('Player two has entered the neighborhood!',true);}return [x,y];}
 function p2HUD65(k){const o=L7.team7;if(p2_65.on&&playerValues[o+3]>0){const [sx,sy]=markerPoint104('team:0',playerValues[o],playerValues[o+2],2.1);text('P2',sx-textWidth9('P2',16*k)/2,sy,16*k,[.35,1,.55,1]);}
@@ -4676,7 +4719,7 @@ function rescueGuide96(){
  for(let c=0;c<world.civilians30.length;c++){const o=CIV_STATE30+c*4,st=Math.round(playerValues[o+2]),n=world.civilians30[c],x=playerValues[o],z=playerValues[o+1],d=Math.hypot(x-px,z-pz),v={x,z,d,name:n.name||'Neighbor',stableId:c};
   if(st===1&&(!waiting||d<waiting.d))waiting=v;if(st===2){if(!following||d<following.d)following=v;if(d>10&&(!separated||d>separated.d))separated=v;}}
  if(separated)return {...separated,phase:'separated',label:separated.name+' is separated',instruction:'Go back for '+separated.name};
- if(!(playerValues[L7.journey7]>.5)){const door=world.doors7.find(d=>d.startDoor);return {phase:'exit',x:door?.x??world.start[0]+3.75,z:door?.z??world.start[1],label:'SAFE ROOM EXIT',instruction:'WASD to the door. Press E to open it.'};}
+ if(!(playerValues[L7.journey7]>.5)){const door=world.doors7.find(d=>d.startDoor);return {phase:'exit',x:door?.x??world.start[0]+3.75,z:door?.z??world.start[1],label:'SAFE ROOM EXIT',instruction:P1_PAD?'Move to the door. Press A or E to open it.':'WASD to the door. Press E to open it.'};}
  if(following){const home=world.start,exit=world.exit,useHome=Math.hypot(px-home[0],pz-home[1])<=Math.hypot(px-exit[0],pz-exit[1])||!(counters[98]>0),to=useHome?home:exit;return {phase:'return',x:to[0],z:to[1],label:useHome?'SAFE ROOM':'FALLOUT SHELTER',instruction:useHome?'Bring your neighbor inside the safe room.':'Bring your neighbor into the shelter.'};}
  if(waiting)return {...waiting,phase:'find',label:waiting.name+' needs help',instruction:'Walk up to '+waiting.name+' so they follow you.'};return null;
 }
@@ -4776,9 +4819,9 @@ function titleCard30(k){
  panel9(width*.2,height*.18,width*.6,height*.62,.84);rect(width*.2,height*.18,width*.6,5*k,COL9.gold);
  centre('TINY ZOMBIES',height*.215,78*k,COL9.white);centre('MAPLE STREET',height*.345,32*k,COL9.violet);
  centre('Population: declining. Property values: worse.',height*.415,15*k,COL9.soft);
- pill30('CLICK TO PLAY',width/2,height*.515,22*k,COL9.gold);
+ pill30(P1_PAD?'A OR CLICK TO PLAY':'CLICK TO PLAY',width/2,height*.515,22*k,COL9.gold);
  centre('Rescue your neighbors. Drop the houses on everyone else.',height*.6,15*k,COL9.white);
- centre('WASD move   /   mouse aim and fire   /   1 2 3 guns   /   G throw   /   F medkit',height*.655,13*k,COL9.soft);
+ centre(P1_PAD?'L STICK MOVE  /  R STICK AIM  /  RT FIRE  /  A INTERACT  /  MENU PAUSE':'WASD move   /   mouse aim and fire   /   1 2 3 guns   /   G throw   /   F medkit',height*.655,13*k,COL9.soft);
  centre('Press ? for all controls',height*.7,12*k,COL9.soft);
   centre(HORDE104?'HORDE / full streets':settings.hard?'HARD director / F4 for Standard':'STANDARD / F4 for Hard director',height*.75,12*k,COL9.gold);
 }
@@ -5155,16 +5198,17 @@ function updateUniforms(dt){
  uniformData.set([dt,time,frame,settings.demo?1:0],32);
  let mx=(keys.has('KeyD')||keys.has('ArrowRight')?1:0)-(keys.has('KeyA')||keys.has('ArrowLeft')?1:0);
  let my=(keys.has('KeyW')||keys.has('ArrowUp')?1:0)-(keys.has('KeyS')||keys.has('ArrowDown')?1:0);
+ if(P1_PAD){if(!mx)mx=padP1.mx;if(!my)my=padP1.my;}
  // Screen-relative movement on the floor, not camera-relative vertical movement.
  let forward=norm([up[0],0,up[2]]);let moveX=right[0]*mx+forward[0]*my,moveZ=right[2]*mx+forward[2]*my;
- uniformData.set([moveX,moveZ,mouse.left?1:0,mouse.right?1:0],36);
+ uniformData.set([moveX,moveZ,mouse.left||padP1.fire?1:0,mouse.right?1:0],36);
  const [p2x,p2y]=SANDBOX25?p2Input65():[0,0];const p2X=right[0]*p2x+forward[0]*p2y,p2Z=right[2]*p2x+forward[2]*p2y;
  const rx=(mouse.x*2-1)*hw,uy=(1-mouse.y*2)*hh-up[1]*.45;
  const det=right[0]*up[2]-right[2]*up[0];const aimX=(rx*up[2]-uy*right[2])/det,aimZ=(right[0]*uy-up[0]*rx)/det;
  uniformData.set([aimX,aimZ,0,0],40);pendingGrenade=pendingDash=0;
  uniformData.set([settings.lab||stage===1||SANDBOX25?campaignPopulation24():Math.min(settings.zombies,245),settings.pool,settings.started?1:0,SANDBOX25&&settings.hard?1:0],44);
  uniformData.set([width,height,hw,hh],48);uniformData.set([...cameraEye,0],52);
- uniformData.set([keys.has('KeyE')?1:0,0,0,0],56);
+ uniformData.set([keys.has('KeyE')||padP1.use?1:0,0,0,0],56);
  uniformData.set([stage,settings.lab?1:0,upgrades[0],upgrades[1]],60);
  uniformData.set([world.count,world.propCount,runSeed,upgrades[2]],64);uniformData.set(world.generators,68);uniformData.set([...world.start,...world.exit],72);
  uniformData.set([SANDBOX25?mapleLevel65:0,p2_65.on?1:0,p2X,p2Z],76);pendingPipeBomb=0;
@@ -5213,7 +5257,7 @@ function drawFrame(now){
  if(elapsed>0)fps=fps*.95+Math.min(240,1/elapsed)*.05;qualityGovernor25(elapsed);
  if(seedRequested){world=makeWorld();resetRequested=true;seedRequested=false;advanceRequested=0;}
  if(resetRequested){reset();resetRequested=false;}
- sizeTargets();updateAudioState9();
+ if(P1_PAD)pollP1Pad();sizeTargets();updateAudioState9();
  let dt=settings.paused||!settings.started||playerValues[464]>.5?0:Math.min(1/30,elapsed);time+=dt;frame++;
  updateUniforms(dt);hud();
  const enc=device.createCommandEncoder({label:'Tiny Zombies frame '+frame});

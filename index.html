@@ -5314,9 +5314,26 @@ function createStartup93(steps){
  const yieldPaint=()=>new Promise(resolve=>requestAnimationFrame(()=>setTimeout(resolve,0)));
  async function yieldProgress(force=false){if(force||performance.now()-lastPaint>=50){await yieldPaint();lastPaint=performance.now();}}
  async function run(key,label,work){guard();if(!pending.has(key)||done.has(key))throw Error('Unexpected startup step: '+key);state.current=key;state.label=label;paint();await yieldProgress();guard();const value=await work();guard();done.add(key);state.completed=done.size;state.percent=Math.floor(done.size*100/state.total);state.history.push({key,completed:state.completed,percent:state.percent});paint();return value;}
+ async function runPair(items){
+  if(items.length===1){const [key,label,work]=items[0];return run(key,label,work);}
+  guard();
+  const keys=items.map(([key])=>key);
+  if(new Set(keys).size!==keys.length||keys.some(key=>!pending.has(key)||done.has(key)))throw Error('Unexpected startup pair: '+keys.join(', '));
+  const remaining=new Set(keys);let failed=false;
+  function show([key,label]){state.current=key;state.label=label;paint();}
+  show(items[0]);await yieldProgress();guard();
+  await Promise.all(items.map(async item=>{
+   const [key,,work]=item;
+   try{
+    await work();if(failed)return;guard();done.add(key);remaining.delete(key);
+    state.completed=done.size;state.percent=Math.floor(done.size*100/state.total);state.history.push({key,completed:state.completed,percent:state.percent});
+    const active=items.find(([next])=>remaining.has(next));if(active)show(active);else paint();
+   }catch(error){if(!failed&&!stopped&&state.status!=='failed'){failed=true;show(item);}throw error;}
+  }));
+ }
  function fail(){state.status='failed';}
  async function finish(){guard();if(done.size!==state.total)throw Error('Startup has unfinished steps');state.label='Neighborhood ready!';paint();await yieldProgress(true);guard();state.status='ready';boot.hidden=true;}
- paint();return {state,run,finish,fail};
+ paint();return {state,run,runPair,finish,fail};
 }
 async function main(){
  if(NET_JOIN65)return;// a joining friend only watches the host's stream
@@ -5351,7 +5368,7 @@ async function main(){
  faceOccupiedChunks=storage('world occupied chunk indices',MAX_PAGES*4);
  meshDirtyChunks=storage('occupied dirty chunk indices',CHUNK_COUNT*4);meshArgs=storage('dirty chunk dispatch arguments',12,new Uint32Array([0,1,1]),GPUBufferUsage.INDIRECT);
  });
- for(const [name,source,entry]of startupCompute93)await startup93.run('compute:'+name,'Compiling '+name+'...',()=>cp(name,source(),entry));
+ for(let i=0;i<startupCompute93.length;i+=2){const pair=startupCompute93.slice(i,i+2).map(([name,source,entry])=>['compute:'+name,'Compiling '+name+'...',()=>cp(name,source(),entry)]);await startup93.runPair(pair);}
  const rm=renderModule25=await startup93.run('shader:render','Checking the voxel renderer...',()=>shader('voxel renderer',renderShader)),pm=await startup93.run('shader:post','Checking the tone mapper...',()=>shader('tone map',postShader)),um=await startup93.run('shader:ui','Checking the interface...',()=>shader('GPU glyphs',uiShader));
  const bootSamples=lowQuality93?1:4;
  shadowPipeline=await startup93.run('render:shadow','Building voxel shadows...',()=>device.createRenderPipelineAsync({label:'voxel shadow pipeline',layout:'auto',vertex:{module:rm,entryPoint:'shadowVS',buffers:worldVertexLayout25},primitive:{topology:'triangle-list',cullMode:'back'},depthStencil:{format:'depth32float',depthWriteEnabled:true,depthCompare:'less',depthBias:1,depthBiasSlopeScale:1.25}}));

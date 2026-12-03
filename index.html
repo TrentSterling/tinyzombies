@@ -3903,8 +3903,8 @@ function audioHash9(n){n=Math.imul(n^(n>>>16),0x45d9f3b);n=Math.imul(n^(n>>>16),
 function audioAllowed9(){return audio&&audio.state==='running'&&!settings.muted&&settings.started&&!settings.paused&&playerValues[464]<.5&&!diagnostics.audio.error;}
 function audioStats9(){return diagnostics.audio.mix||(diagnostics.audio.mix={limit:AUDIO_VOICES9,active:0,peak:0,played:0,dropped:0,byKind:{},sampleMs:0,readbacks:0,nearby:0,barrels:0,nearDeaths:0,resets:0});}
 function stopAudio9(){for(const v of [...audioVoices9]){if(v.stopping)continue;v.stopping=true;try{const t=audio.currentTime;v.gain.gain.cancelScheduledValues(t);v.gain.gain.setValueAtTime(v.gain.gain.value,t);v.gain.gain.linearRampToValueAtTime(0,t+.006);v.source.stop(t+.008);}catch{v.finish();}}audioCooldown9.clear();if(audioBed9){audioBed9.gain.cancelScheduledValues(audio.currentTime);audioBed9.gain.value=1;}}
-function resetAudio9(){audioEpoch9++;stopAudio9();audioHP9.fill(-1);audioPropHP9.fill(-1);audioNextVoice9.fill(0);audioNextStep9.fill(0);audioGait9.fill(0);audioSerial9=0;audioNextVocal9=audioNextMass9=audioNextFoot9=audioReadAt9=0;audioInactive9=true;const d=audioStats9();d.resets++;}
-function updateAudioState9(){const inactive=!audioAllowed9();if(inactive!==audioInactive9){stopAudio9();audioHP9.fill(-1);audioPropHP9.fill(-1);audioEpoch9++;audioInactive9=inactive;nextSound=time;lastMasonry7=counters[90];lastDoor7=counters[91];lastCritSound=counters[46];lastPipeExplosion=counters[67];lastGrenadeExplosion=counters[81];}if(audioGain){const target=settings.muted?0:.4;if(target!==audioMute9){const t=audio.currentTime;audioGain.gain.cancelScheduledValues(t);audioGain.gain.setValueAtTime(audioGain.gain.value,t);audioGain.gain.linearRampToValueAtTime(target,t+.008);audioMute9=target;}}}
+function resetAudio9(){audioEpoch9++;stopAudio9();stopSpokenAudio117();audioHP9.fill(-1);audioPropHP9.fill(-1);audioNextVoice9.fill(0);audioNextStep9.fill(0);audioGait9.fill(0);audioSerial9=0;audioNextVocal9=audioNextMass9=audioNextFoot9=audioReadAt9=0;audioInactive9=true;const d=audioStats9();d.resets++;}
+function updateAudioState9(){const inactive=!audioAllowed9();if(inactive!==audioInactive9){stopAudio9();if(inactive)stopSpokenAudio117();audioHP9.fill(-1);audioPropHP9.fill(-1);audioEpoch9++;audioInactive9=inactive;nextSound=time;lastMasonry7=counters[90];lastDoor7=counters[91];lastCritSound=counters[46];lastPipeExplosion=counters[67];lastGrenadeExplosion=counters[81];}if(audioGain){const target=settings.muted?0:.4;if(target!==audioMute9){const t=audio.currentTime;audioGain.gain.cancelScheduledValues(t);audioGain.gain.setValueAtTime(audioGain.gain.value,t);audioGain.gain.linearRampToValueAtTime(target,t+.008);audioMute9=target;}}}
 function enableAudio(){
  if(audio){if(!settings.muted&&audio.state==='suspended')audio.resume();loadAudioBank9(true);return;}if(settings.muted)return;
  try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audio=new AC();
@@ -4056,6 +4056,11 @@ function preloadVoices70(){const v=voiceFiles70;if(v.started||!audio)return;v.st
 function stopRecordedVoice117(){const s=voiceFiles70.src;if(!s)return true;
  try{s.stop();}catch{return false;}
  voiceFiles70.src=null;voiceFiles70.until=-9;return true;}
+// Pause, mute or reset must also stop speech that bypasses the WebAudio bus.
+function stopSpokenAudio117(){
+ stopRecordedVoice117();
+ try{if(voice65.ok&&(speechSynthesis.speaking||speechSynthesis.pending))speechSynthesis.cancel();}catch{}
+}
 function startRecordedVoice117(b){const v=voiceFiles70,s=audio.createBufferSource(),g=audio.createGain();
  g.gain.value=1.1;s.buffer=b;s.connect(g);g.connect(audioMix9);
  s.onended=()=>{s.disconnect();g.disconnect();if(v.src===s){v.src=null;v.until=-9;}};

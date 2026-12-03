@@ -6,6 +6,7 @@ const code=[
  section('function pickVoiceTake101(', 'function preloadVoices70('),
  section('// Optional decoded callout only;', '// Synthesised layers'),
  section('function updateEquipmentAudio12(', 'function audioHash9('),
+ section('function audioStats9()', 'function enableAudio()'),
  section('function pumpNpcVoice103(', 'function neighborsHUD30('),
  section('const crispy105=', 'const toast67='),
 ].join('\n');
@@ -13,6 +14,8 @@ function fixture(){
  const event=[],speech=[],mechanical=[],playback=[],sources=[];
  const c={
   time:0,clock:0,performance:{now:()=>c.clock*1000},SANDBOX25:true,audioAllowed9:()=>c.enabled,
+  diagnostics:{audio:{}}, AUDIO_VOICES9:32, audioVoices9:new Set(), audioCooldown9:new Map(), audioBed9:null, audioGain:null, audioInactive9:false, audioEpoch9:0,
+  audioHP9:[], audioPropHP9:[], audioNextVoice9:[], audioNextStep9:[], audioGait9:[],
   enabled:true,audioMix9:{},speechSynthesis:{speaking:false,pending:false,cancel(){playback.push('cancel speech');this.pending=this.speaking=false;},getVoices:()=>[],speak(u){playback.push('speak '+u.line);speech.push(u.line);this.speaking=true;this.ends=c.clock+1;}},
   SpeechSynthesisUtterance:function(line){this.line=line},settings:{started:true,paused:false},runEpoch16:0,world:{},
   voice65:{ok:true,lines:0},voiceFiles70:{buf:new Map(),src:null,until:-9,variants:new Map(),lastTake:new Map(),lastWording:new Map(),takeCycle:new Map()},
@@ -106,4 +109,31 @@ test('when game time advances past a still-playing clip, ordinary chatter does n
  assert.equal(f.at(0,"announce65('Say cheese!')"),true);
  assert.equal(f.at(4,"announce65('New joke!')",.5),false);
  assert.equal(f.at(5,"announce65('New joke!')"),true);
+});
+
+
+test('mute stops the recorded source and pending browser speech without replaying it',()=>{
+ const f=fixture();
+ assert.equal(f.at(0,"announce65('Say cheese!')"),true);
+ f.c.speechSynthesis.pending=true;
+ f.at(.1,'enabled=false; settings.muted=true; updateAudioState9()');
+ assert.equal(f.c.voiceFiles70.src,null);
+ assert.equal(f.c.voiceFiles70.until,-9);
+ assert.equal(f.sources[0].active,false);
+ assert.deepEqual(f.playback,['start recorded','stop recorded','cancel speech']);
+ f.at(.2,'updateAudioState9()');
+ f.at(.3,'enabled=true; settings.muted=false; updateAudioState9()');
+ assert.deepEqual(f.playback,['start recorded','stop recorded','cancel speech']);
+ assert.equal(f.at(.4,"announce65('Say cheese!',true)"),false);
+});
+test('pausing or restarting cancels active browser fallback, without clearing cadence',()=>{
+ for(const stop of ['enabled=false; settings.paused=true; updateAudioState9()','resetAudio9()']){
+  const f=fixture();
+  assert.equal(f.at(0,"announce65('Missing recording!')"),true);
+  f.at(.1,stop);
+  assert.deepEqual(f.playback,['speak Missing recording!','cancel speech']);
+  assert.equal(f.c.speechSynthesis.speaking,false);
+  f.at(.2,'enabled=true; settings.paused=false; updateAudioState9()');
+  assert.equal(f.at(.3,"announce65('Missing recording!',true)"),false);
+ }
 });

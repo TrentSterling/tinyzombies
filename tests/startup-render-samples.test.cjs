@@ -21,7 +21,7 @@ async function boot(search,adaptive=false){
    steps.push(key);
    if(key==='adapter'||key==='device'||key.startsWith('render:')||key==='render-resources'||key==='low-quality')return work();
    return proxy;
-  }});
+  },async runPair(items){for(const [key,label,work] of items)await this.run(key,label,work);},async runPool(items){for(const [key,label,work] of items)await this.run(key,label,work);}});
   bg=(p,entries)=>{bindLog.push([p?.vertex?.entryPoint,p?.multisample?.count??1,entries.length]);return p;};
   try{await main();throw Error('startup unexpectedly continued');}catch(e){if(e!==stop)throw e;}
   const geometry=()=>[renderSamples25,
@@ -33,7 +33,7 @@ async function boot(search,adaptive=false){
  })()`,ctx);
  return JSON.parse(JSON.stringify({calls,steps,bindings,result}));
 }
-for(const [search,samples] of [['',4],['?msaa=1',1],['?tier=1',1],['?tier=3',1],['?tier=2&msaa=4',4],['?q=.6',4]])
+for(const [search,samples] of [['',4],['?msaa=1',1],['?tier=1',1],['?tier=3',1],['?tier=2&msaa=4',4],['?q=.6',4],['?startupqueue=pool',4]])
  test((search||'default')+' compiles and binds only the selected boot geometry pair',async()=>{
  const {calls,steps,bindings,result}=await boot(search);
  assert.equal(calls.length,6);

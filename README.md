@@ -264,3 +264,6 @@ With Python and Node.js available, reproduce from your preserved original using:
 Then apply `python tools/reduce_floor_stamps.py /tmp/reproduced.html /tmp/current.html` to reproduce the previous smaller-stamp release. These scripts predate the V9.1 gameplay changes.
 
 The scripts verify source and output hashes and check JavaScript syntax. To run the V9.1 CPU-only regression checks, use `node tools/check_v91.js /path/to/previous-smaller-stamp-release.html`. The crashing original is not the published entry point. No third-party runtime dependencies were found; no new license grant is asserted by this repository.
+
+### Experimental WebGPU startup queue
+Add `?startupqueue=pool` (or `&startupqueue=pool`) to test the two-job compiler queue. Without the flag, startup retains the existing paired scheduler. The experimental queue starts heavy independent pipelines early, immediately refills free slots, and still completes the same steps before the title unlocks. It does not skip or replace any shader. Verify on another GPU/browser before promotion.

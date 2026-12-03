@@ -1,0 +1,116 @@
+{
+  "testedUtc": "2026-12-03T03:32:46.4561117Z",
+  "htmlSha256": "a5b1636261ee493629405cacf87bff3c79cdcefedc4cc4b77d9c952f4b40e928",
+  "seed": 73129,
+  "method": "Fresh muted Chrome profiles, same local HTML for each scheduler, HTTP cache disabled, alternating default/pool/pool/default. Title is ready after all 61 steps and first GPU frame.",
+  "samples": [
+    {
+      "scheduler": "base",
+      "titleMs": 13110,
+      "inPageTitleMs": 13103.599999904633,
+      "steps": 61,
+      "browser": "Chrome/158.0.8127.89",
+      "adapter": {
+        "vendor": "nvidia",
+        "architecture": "blackwell",
+        "device": "",
+        "description": ""
+      }
+    },
+    {
+      "scheduler": "candidate",
+      "titleMs": 8171,
+      "inPageTitleMs": 8168.799999952316,
+      "steps": 61,
+      "browser": "Chrome/158.0.8127.89",
+      "adapter": {
+        "vendor": "nvidia",
+        "architecture": "blackwell",
+        "device": "",
+        "description": ""
+      }
+    },
+    {
+      "scheduler": "candidate",
+      "titleMs": 8258,
+      "inPageTitleMs": 8256,
+      "steps": 61,
+      "browser": "Chrome/158.0.8127.89",
+      "adapter": {
+        "vendor": "nvidia",
+        "architecture": "blackwell",
+        "device": "",
+        "description": ""
+      }
+    },
+    {
+      "scheduler": "base",
+      "titleMs": 13088,
+      "inPageTitleMs": 13086,
+      "steps": 61,
+      "browser": "Chrome/158.0.8127.89",
+      "adapter": {
+        "vendor": "nvidia",
+        "architecture": "blackwell",
+        "device": "",
+        "description": ""
+      }
+    }
+  ],
+  "separateScratchCompilerBreakdown": [
+    {
+      "titleMs": 13158.600000143051,
+      "buddy": {
+        "module": 36,
+        "pipeline": 6143.5,
+        "wgslChars": 83699
+      },
+      "boxes": {
+        "module": 19.5,
+        "pipeline": 1508.9000000953674,
+        "wgslChars": 89708
+      },
+      "firstFrameMs": 204.90000009536743
+    },
+    {
+      "titleMs": 13158.599999904633,
+      "buddy": {
+        "module": 36.39999985694885,
+        "pipeline": 6110.299999952316,
+        "wgslChars": 83699
+      },
+      "boxes": {
+        "module": 19.40000009536743,
+        "pipeline": 1514.8999998569489,
+        "wgslChars": 89708
+      },
+      "firstFrameMs": 199.90000009536743
+    },
+    {
+      "titleMs": 13469,
+      "buddy": {
+        "module": 36.09999990463257,
+        "pipeline": 6176.5,
+        "wgslChars": 83699
+      },
+      "boxes": {
+        "module": 19.700000047683716,
+        "pipeline": 1518.2000000476837,
+        "wgslChars": 89708
+      },
+      "firstFrameMs": 191.5
+    }
+  ],
+  "openingEncounter": {
+    "timeToTitleMs": 8134,
+    "simSeconds": 26.699607849121094,
+    "shots": 292,
+    "kills": 57,
+    "availableVoices": 108,
+    "voiceFetchPeak": 4,
+    "gameErrors": 0,
+    "browserErrors": 0
+  },
+  "focusedTests": 32,
+  "limitations": "One RTX 5070-class PC, Chrome WebGPU only. Not tested on Android, other GPUs, or live. Flag is opt-in."
+}

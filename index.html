@@ -4050,7 +4050,14 @@ function preloadVoices70(){const v=voiceFiles70;if(v.started||!audio)return;v.st
  const clip=async(bank,id)=>{const r=await fetch('assets/audio/'+bank+'/'+id+'.ogg',{credentials:'same-origin'});if(!r.ok)throw Error(r.status);return audio.decodeAudioData(await r.arrayBuffer());};
  (async()=>{let bank=voiceBank70,ids;try{ids=await list(bank);}catch(e){if(bank==='voice')throw e;bank='voice';ids=await list(bank);}v.ids=new Set(ids);
   if(bank==='chatterbox-matched')fetch('assets/audio/'+bank+'/variants101.json',{credentials:'same-origin'}).then(r=>r.ok?r.json():null).then(j=>{v.variants=readVoiceVariants101(j,v.ids);}).catch(()=>{});
-  for(const id of v.ids)clip(bank,id).catch(e=>{if(bank==='voice')throw e;return clip('voice',id);}).then(b=>v.buf.set(id,b)).catch(()=>{});
+  // Leave capacity for the game on slow CPUs/connections. Queue the opening callouts first;
+  // the index order still determines the rest, and each worker owns both fetch and decode.
+  const known=[ids[0],ids[1],'level_1_zombie_panic','reloading'];
+  const order=[...new Set([...known,...ids])].filter(id=>v.ids.has(id));let next=0;
+  async function worker(){while(next<order.length){
+   const id=order[next++];try{let b;try{b=await clip(bank,id);}catch(e){if(bank==='voice')throw e;b=await clip('voice',id);}v.buf.set(id,b);}catch{}
+  }}
+  await Promise.all(Array.from({length:Math.min(4,order.length)},worker));
  })().catch(()=>{v.ids=new Set();});}
 // Optional decoded callout only; consume missed events rather than replay later.
 function stopRecordedVoice117(){const s=voiceFiles70.src;if(!s)return true;
@@ -4103,7 +4110,7 @@ const music67={step:0,next:0,bus:null,on:false};
 function music67Note(t,type,f,d,g,glide=0){const o=audio.createOscillator(),e=audio.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(glide)o.frequency.exponentialRampToValueAtTime(glide,t+d*.8);e.gain.setValueAtTime(.0001,t);e.gain.exponentialRampToValueAtTime(g,t+.012);e.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(e);e.connect(music67.bus);o.start(t);o.stop(t+d+.02);return o;}
 function music67Noise(t,d,g,hp){const n=audio.createBuffer(1,Math.max(1,Math.floor(audio.sampleRate*d)),audio.sampleRate),x=n.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*(1-i/x.length);
  const s=audio.createBufferSource(),f=audio.createBiquadFilter(),e=audio.createGain();s.buffer=n;f.type=hp?'highpass':'bandpass';f.frequency.value=hp?7000:1800;e.gain.value=g;s.connect(f);f.connect(e);e.connect(music67.bus);s.start(t);}
-function updateMusic67(){if(!SANDBOX25||!audio||!audioMix9)return;preloadVoices70();const want=audioAllowed9();
+function updateMusic67(){if(!SANDBOX25||!audio||!audioMix9)return;const want=audioAllowed9();if(want)preloadVoices70();
  if(!music67.bus){music67.bus=audio.createGain();music67.bus.gain.value=0;music67.bus.connect(audioMix9);}
  const g=music67.bus.gain,now=audio.currentTime;if(want!==music67.on){g.cancelScheduledValues(now);g.setValueAtTime(g.value,now);g.linearRampToValueAtTime(want?.5:0,now+.6);music67.on=want;if(want)music67.next=now+.05;}
  if(!want)return;const boss=(counters[101]|0)===1,level=boss?2:((playerValues[24]||0)>60||(counters[53]|0)>40?1:0),bpm=boss?150:132,eighth=30/bpm;

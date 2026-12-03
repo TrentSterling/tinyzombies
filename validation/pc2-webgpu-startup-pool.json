@@ -112,5 +112,7 @@
     "browserErrors": 0
   },
   "focusedTests": 32,
-  "limitations": "One RTX 5070-class PC, Chrome WebGPU only. Not tested on Android, other GPUs, or live. Flag is opt-in."
+  "limitations": "One RTX 5070-class PC, Chrome WebGPU only. Not tested on Android, other GPUs, or live. Flag is opt-in.",
+  "sourceHtmlSha256": "7f3c1f23bff63f1127b24711301bffba6ab02d7a072d432341b5d87764ffbee2",
+  "sourceReceiptNote": "Benchmark tested identical source normalized to LF; only original line endings were restored afterward. htmlSha256 is the exact measured payload."
 }

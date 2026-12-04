@@ -16,3 +16,19 @@ Run from the candidate checkout:
     node tools/measure-buddy-los-linear-pc2.mjs . <new-output-directory> reverse
 
 Keep isolated. The synthetic ray microbenchmark is not a frame-rate claim and is not matched gameplay, actual door-prop or revive/heal completion proof. Do not publish to main or production on this evidence alone. Android/device unchanged.
+
+## Identical-state heavy game dispatch
+
+    node tools/measure-buddy-los-linear-pc2.mjs . <new-output-directory> reverse --combat
+
+The harness launches the exact two HTML documents in fresh muted Chrome, checks their served SHA-256 and 61 unique startup steps, then stops the render loop after title. Stock's exact State and Uniform words are captured once and passed as Uint32 bits to carry. Per scenario the fixture applies the same controlled player/squad setup, writes 640 deterministic live enemies and ordered spatial grid links into the real game buffers, clears occupancy/props, and resets State and Counters for each timed invocation of the exact Buddy GPU pipeline. This deliberately stresses hot visible LOS work; it does not evaluate aggregate GPU frame pacing or a real door interaction.
+
+| Scenario (20 samples/arm) | Stock median Buddy | Carry median Buddy |
+| --- | ---: | ---: |
+| Combat | 19.933 ms | 17.195 ms |
+| Revive goal selected | 20.368 ms | 17.575 ms |
+| Heal goal selected | 20.262 ms | 17.444 ms |
+
+All three exact full output State and Counter SHA-256 hashes matched. Identical input snapshot and uniform hashes are in both raw arms. This is one restored GPU tick per sample, not a test that finishes a heal or revival. A preliminary uncompensated run from two independently captured title states agreed on goals and counters but differed on full State hashes. The shared-input stock run independently reproduced all three of that earlier carry run's full hashes, and shared-input carry matched stock again. The earlier discrepancy does not reproduce under matched inputs.
+
+This stock→carry run measured 81.640→68.852 s to title and 74.0525→61.2867 s on the Buddy asynchronous pipeline. A separate carry→stock run saw 68.959 vs 82.737 s to title and 61.369 vs 75.149 s on Buddy. These are local PC2 measurements, not portable guarantees.

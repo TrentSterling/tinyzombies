@@ -1,0 +1,520 @@
+{
+  "label": "base",
+  "variant": "base",
+  "sha": "da9944078bf6be5759355918a3a0ea744bd0ca73084a0de1e72d77c68b746038",
+  "combat": {
+    "rows": {
+      "dense-open": {
+        "stateSha": "f65526a1a1453ced087fd0a240725794c3fd5f6a260e510a681b5dc268d3e7d5",
+        "counterSha": "0b5702858164c1d1fb75125f615b3aa88d380fba3cbd2bacb99a94f18fbdb5fd",
+        "plans": 3,
+        "goapExpanded": 6,
+        "goals": [
+          [
+            8,
+            9,
+            -1,
+            0.3199999928474426
+          ],
+          [
+            8,
+            9,
+            -1,
+            0.3199999928474426
+          ],
+          [
+            8,
+            9,
+            -1,
+            0.3199999928474426
+          ]
+        ],
+        "medianMs": 19.933216,
+        "p95Ms": 19.9976,
+        "values": [
+          19.984448,
+          19.984,
+          19.862624,
+          19.864192,
+          19.9976,
+          19.913024,
+          19.848128,
+          19.93488,
+          19.86544,
+          19.972352,
+          19.865568,
+          19.978176,
+          19.87184,
+          20.261504,
+          19.973184,
+          19.854304,
+          19.856,
+          19.977632,
+          19.938944,
+          19.931552
+        ]
+      },
+      "dense-revive": {
+        "stateSha": "7498df6d367fe681c035658d334219165eb6a3e680334429aa7475bde609cceb",
+        "counterSha": "9d216fa281eaf16c418872242d8be2ca280d9d39b55a731b85491ad2307c9740",
+        "plans": 3,
+        "goapExpanded": 7,
+        "goals": [
+          [
+            2,
+            3,
+            -1,
+            0.3199999928474426
+          ],
+          [
+            1,
+            9,
+            -1,
+            0.3199999928474426
+          ],
+          [
+            1,
+            9,
+            -1,
+            0.3199999928474426
+          ]
+        ],
+        "medianMs": 20.367696,
+        "p95Ms": 20.56992,
+        "values": [
+          20.402336,
+          20.368608,
+          20.278208,
+          20.438144,
+          20.280672,
+          20.56992,
+          20.409568,
+          20.303488,
+          20.291648,
+          20.299104,
+          20.308384,
+          20.44064,
+          20.407808,
+          20.280032,
+          20.400928,
+          20.366784,
+          20.2952,
+          20.301184,
+          20.403392,
+          20.6848
+        ]
+      },
+      "dense-heal": {
+        "stateSha": "5b0ec1d08c8867a62326a047a7e988928abfdf89eb8af4855f44b97fd3dba5cc",
+        "counterSha": "9de0a70e60bbdbc8a367f60b3291da2bfcb61351e9f8260b17ed7f85197a576f",
+        "plans": 3,
+        "goapExpanded": 7,
+        "goals": [
+          [
+            3,
+            3,
+            -1,
+            0.3199999928474426
+          ],
+          [
+            8,
+            9,
+            -1,
+            0.3199999928474426
+          ],
+          [
+            8,
+            9,
+            -1,
+            0.3199999928474426
+          ]
+        ],
+        "medianMs": 20.26184,
+        "p95Ms": 20.29184,
+        "values": [
+          20.152384,
+          20.263168,
+          20.14192,
+          20.263456,
+          20.177696,
+          20.259936,
+          20.263392,
+          20.261312,
+          20.262368,
+          20.173088,
+          20.227488,
+          20.262912,
+          20.54384,
+          20.145856,
+          20.286304,
+          20.26304,
+          20.29184,
+          20.140352,
+          20.265184,
+          20.141856
+        ]
+      }
+    },
+    "errors": [],
+    "zCount": 640,
+    "sampleN": 20,
+    "inputStateSha": "80a54172ce85a1d5e54b4b13cf4d4d54ad24cad552399c87689023f84c008bbb",
+    "inputUniformSha": "d656ed9d51ab21382fac5ff69694779e273771ad93d184b282bbeb5e6607ce66"
+  },
+  "query": "?seed=73129&diagnostics=1",
+  "chrome": "Chrome/158.0.8127.108",
+  "titleMs": 81640,
+  "titleInPageMs": 81636.90000000596,
+  "report": {
+    "completed": 61,
+    "total": 61,
+    "history": [
+      {
+        "key": "world",
+        "completed": 1,
+        "percent": 1
+      },
+      {
+        "key": "adapter",
+        "completed": 2,
+        "percent": 3
+      },
+      {
+        "key": "device",
+        "completed": 3,
+        "percent": 4
+      },
+      {
+        "key": "canvas",
+        "completed": 4,
+        "percent": 6
+      },
+      {
+        "key": "buffers",
+        "completed": 5,
+        "percent": 8
+      },
+      {
+        "key": "compute:melee8",
+        "completed": 6,
+        "percent": 9
+      },
+      {
+        "key": "compute:fracture8",
+        "completed": 7,
+        "percent": 11
+      },
+      {
+        "key": "compute:wreckBoxes8",
+        "completed": 8,
+        "percent": 13
+      },
+      {
+        "key": "compute:aim3",
+        "completed": 9,
+        "percent": 14
+      },
+      {
+        "key": "compute:boxes",
+        "completed": 10,
+        "percent": 16
+      },
+      {
+        "key": "compute:buddy",
+        "completed": 11,
+        "percent": 18
+      },
+      {
+        "key": "compute:doors7",
+        "completed": 12,
+        "percent": 19
+      },
+      {
+        "key": "compute:squadNav7",
+        "completed": 13,
+        "percent": 21
+      },
+      {
+        "key": "compute:dynamic",
+        "completed": 14,
+        "percent": 22
+      },
+      {
+        "key": "compute:crowd",
+        "completed": 15,
+        "percent": 24
+      },
+      {
+        "key": "compute:lightTiles",
+        "completed": 16,
+        "percent": 26
+      },
+      {
+        "key": "compute:lights",
+        "completed": 17,
+        "percent": 27
+      },
+      {
+        "key": "compute:navRelax",
+        "completed": 18,
+        "percent": 29
+      },
+      {
+        "key": "compute:navInit",
+        "completed": 19,
+        "percent": 31
+      },
+      {
+        "key": "compute:navPublish",
+        "completed": 20,
+        "percent": 32
+      },
+      {
+        "key": "compute:navCheck",
+        "completed": 21,
+        "percent": 34
+      },
+      {
+        "key": "compute:crush30",
+        "completed": 22,
+        "percent": 36
+      },
+      {
+        "key": "compute:civilians30",
+        "completed": 23,
+        "percent": 37
+      },
+      {
+        "key": "compute:groupClear",
+        "completed": 24,
+        "percent": 39
+      },
+      {
+        "key": "compute:support",
+        "completed": 25,
+        "percent": 40
+      },
+      {
+        "key": "compute:collapse",
+        "completed": 26,
+        "percent": 42
+      },
+      {
+        "key": "compute:props",
+        "completed": 27,
+        "percent": 44
+      },
+      {
+        "key": "compute:meshReset",
+        "completed": 28,
+        "percent": 45
+      },
+      {
+        "key": "compute:drip",
+        "completed": 29,
+        "percent": 47
+      },
+      {
+        "key": "compute:mesh",
+        "completed": 30,
+        "percent": 49
+      },
+      {
+        "key": "compute:faces",
+        "completed": 31,
+        "percent": 50
+      },
+      {
+        "key": "compute:faceFinalize",
+        "completed": 32,
+        "percent": 52
+      },
+      {
+        "key": "compute:fx6",
+        "completed": 33,
+        "percent": 54
+      },
+      {
+        "key": "compute:begin",
+        "completed": 34,
+        "percent": 55
+      },
+      {
+        "key": "compute:mission5",
+        "completed": 35,
+        "percent": 57
+      },
+      {
+        "key": "compute:gridZ",
+        "completed": 36,
+        "percent": 59
+      },
+      {
+        "key": "compute:init",
+        "completed": 37,
+        "percent": 60
+      },
+      {
+        "key": "compute:world",
+        "completed": 38,
+        "percent": 62
+      },
+      {
+        "key": "compute:zombies",
+        "completed": 39,
+        "percent": 63
+      },
+      {
+        "key": "compute:prepare",
+        "completed": 40,
+        "percent": 65
+      },
+      {
+        "key": "compute:spawn",
+        "completed": 41,
+        "percent": 67
+      },
+      {
+        "key": "compute:gridP",
+        "completed": 42,
+        "percent": 68
+      },
+      {
+        "key": "compute:integrate",
+        "completed": 43,
+        "percent": 70
+      },
+      {
+        "key": "compute:solve",
+        "completed": 44,
+        "percent": 72
+      },
+      {
+        "key": "compute:bullet3",
+        "completed": 45,
+        "percent": 73
+      },
+      {
+        "key": "compute:finalize",
+        "completed": 46,
+        "percent": 75
+      },
+      {
+        "key": "shader:render",
+        "completed": 47,
+        "percent": 77
+      },
+      {
+        "key": "shader:post",
+        "completed": 48,
+        "percent": 78
+      },
+      {
+        "key": "shader:ui",
+        "completed": 49,
+        "percent": 80
+      },
+      {
+        "key": "render:shadow",
+        "completed": 50,
+        "percent": 81
+      },
+      {
+        "key": "render:voxel",
+        "completed": 51,
+        "percent": 83
+      },
+      {
+        "key": "render:faces",
+        "completed": 52,
+        "percent": 85
+      },
+      {
+        "key": "render:face-shadow",
+        "completed": 53,
+        "percent": 86
+      },
+      {
+        "key": "render:post",
+        "completed": 54,
+        "percent": 88
+      },
+      {
+        "key": "render:ui",
+        "completed": 55,
+        "percent": 90
+      },
+      {
+        "key": "render-resources",
+        "completed": 56,
+        "percent": 91
+      },
+      {
+        "key": "bindings",
+        "completed": 57,
+        "percent": 93
+      },
+      {
+        "key": "reset",
+        "completed": 58,
+        "percent": 95
+      },
+      {
+        "key": "input",
+        "completed": 59,
+        "percent": 96
+      },
+      {
+        "key": "gpu-ready",
+        "completed": 60,
+        "percent": 98
+      },
+      {
+        "key": "first-frame",
+        "completed": 61,
+        "percent": 100
+      }
+    ],
+    "adapter": {
+      "vendor": "nvidia",
+      "architecture": "blackwell",
+      "device": "",
+      "description": ""
+    },
+    "errors": [],
+    "readyState": "ready",
+    "buddyTrace": [
+      {
+        "stage": "createShaderModule-call",
+        "ms": 1270.4000000059605,
+        "chars": 83699
+      },
+      {
+        "stage": "createShaderModule-return",
+        "ms": 1270.5999999940395
+      },
+      {
+        "stage": "getCompilationInfo-call",
+        "ms": 1270.5999999940395
+      },
+      {
+        "stage": "getCompilationInfo-resolve",
+        "ms": 1306.4000000059605,
+        "messages": 0
+      },
+      {
+        "stage": "createComputePipelineAsync-call",
+        "ms": 1306.4000000059605,
+        "entry": "update"
+      },
+      {
+        "stage": "createComputePipelineAsync-return",
+        "ms": 1306.4000000059605
+      },
+      {
+        "stage": "createComputePipelineAsync-resolve",
+        "ms": 75358.90000000596
+      }
+    ]
+  }
+}

@@ -3,13 +3,14 @@ import http from 'node:http';
 import path from 'node:path';
 import {spawn,execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
+import {buddyCombat} from './buddy-combat-fixture-pc2.mjs';
 const repo=process.argv[2],out=process.argv[3];
 const chrome='C:/Program Files/Google/Chrome/Application/chrome.exe';
 const candidate=fs.readFileSync(path.join(repo,'index.html'));
 const baseline=execFileSync('git',['show','b458085:index.html'],{cwd:repo,maxBuffer:8e6});
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 fs.mkdirSync(out,{recursive:true});
-let pendingNet=0, peakNet=0;
+let pendingNet=0, peakNet=0, sharedCombatInput;
 const server=http.createServer((q,r)=>{
  let p=new URL(q.url,'http://127.0.0.1').pathname;
  if(p.endsWith('.html')){r.writeHead(200,{'Content-Type':'text/html','Cache-Control':'no-store'});return r.end(p==='/base.html'?baseline:candidate);}
@@ -95,14 +96,25 @@ async function run(label,variant,playSecs){
  const actual=await evaljs(`(async()=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await (await fetch(location.href)).arrayBuffer()))).map(x=>x.toString(16).padStart(2,'0')).join(''))()`);if(actual!==sha)throw Error('document SHA mismatch');
  const report=await evaljs(`({completed:diagnostics.startup.completed,total:diagnostics.startup.total,history:diagnostics.startup.history,adapter:diagnostics.adapter,errors:diagnostics.errors,readyState:diagnostics.startup.status,buddyTrace:window.buddyTrace})`);
  if(report.buddyTrace.find(x=>x.stage==='getCompilationInfo-resolve')?.messages!==0||report.completed!==report.total||new Set(report.history.map(x=>x.key)).size!==report.total||report.errors.length||page.issues.length||report.readyState!=='ready')throw Error(JSON.stringify(report));
- const summary={label,variant,sha,query:new URL(url).search,chrome:version.Browser,titleMs,titleInPageMs:ready.ms,report};
- fs.writeFileSync(path.join(out,label+'.json'),JSON.stringify(summary,null,2));console.log(JSON.stringify({label,titleMs,titleInPageMs:ready.ms,adapter:report.adapter,completed:report.completed,buddyTrace:report.buddyTrace}));
+ const combat=process.argv.includes('--combat')?await evaljs('('+buddyCombat.toString()+')('+JSON.stringify(sharedCombatInput??null)+')'):null;
+ if(combat){sharedCombatInput=combat.input;delete combat.input;}
+ if(combat?.errors?.length)throw Error(JSON.stringify(combat));
+ const summary={label,variant,sha,combat,query:new URL(url).search,chrome:version.Browser,titleMs,titleInPageMs:ready.ms,report};
+ fs.writeFileSync(path.join(out,label+'.json'),JSON.stringify(summary,null,2));console.log(JSON.stringify({label,titleMs,titleInPageMs:ready.ms,combat:combat?.rows,adapter:report.adapter,completed:report.completed,buddyTrace:report.buddyTrace}));
+  return summary;
  }finally{
  if(browser){try{await browser.call('Browser.close',{},2500);}catch{}browser.close();}
  page?.close();if(chromeProc&&!chromeProc.killed&&chromeProc.exitCode===null) chromeProc.kill();
  }
 }
 try{
- const order=process.argv[4]==='reverse'?['base','linear']:['linear','base'];
- for(const variant of order)await run(variant,variant,0);
+ const order=process.argv.includes('reverse')?['base','linear']:['linear','base'];
+ const pair=[];for(const variant of order)pair.push(await run(variant,variant,0));
+ if(pair[0].combat){
+  const [a,b]=pair.map(r=>r.combat);
+  if(a.inputStateSha!==b.inputStateSha||a.inputUniformSha!==b.inputUniformSha)throw Error('Unmatched Buddy fixture inputs');
+  for(const [k,row] of Object.entries(a.rows)){
+   if(row.stateSha!==b.rows[k].stateSha||row.counterSha!==b.rows[k].counterSha)throw Error('Buddy fixture output drift: '+k);
+  }
+ }
 }finally{server.close();}

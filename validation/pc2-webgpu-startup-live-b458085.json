@@ -81,5 +81,23 @@
   "focusedTestsPassed": 34,
   "observation": "First live still reported step 10/61 at 88762.9 ms since navigation, current=compute:buddy, no errors. Second pool still reported buddy at 57850.2 ms but 45/61 complete, then title at 78842.6 ms.",
   "comparisonLimit": "Prior Dec 3 run used Chromium 158.0.8127.89, fresh profiles but unknown machine/cache parity. Not attributable to Chrome patch or GPU contention without an isolated comparison. No other adapter or Android evidence.",
-  "disposition": "Opt-in diagnostic branch only. Do not promote on this evidence. Long-tail startup remains unresolved."
+  "disposition": "Opt-in diagnostic branch only. Do not promote on this evidence. Long-tail startup remains unresolved.",
+  "sameHtmlFlagOffControl": {
+    "label": "candidate-default",
+    "sourceSha256": "b838aed7d0b2f6d58541f431b68b795422f64824f4d830da16dbbe440d6bafad",
+    "query": "?seed=73129&diagnostics=1",
+    "chromium": "Chrome/158.0.8127.108",
+    "inPageTitleMs": 85095.89999999851,
+    "wallTitleMs": 85101,
+    "steps": 61,
+    "adapter": {
+      "vendor": "nvidia",
+      "architecture": "blackwell",
+      "device": "",
+      "description": ""
+    },
+    "buddyCompletionIndex": 11,
+    "errors": [],
+    "comparison": "The clean pool-2 numbered run was 6253.3 ms faster than this additional same-HTML flag-off control, but this order is not randomized."
+  }
 }

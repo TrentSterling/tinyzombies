@@ -32,3 +32,11 @@ The harness launches the exact two HTML documents in fresh muted Chrome, checks 
 All three exact full output State and Counter SHA-256 hashes matched. Identical input snapshot and uniform hashes are in both raw arms. This is one restored GPU tick per sample, not a test that finishes a heal or revival. A preliminary uncompensated run from two independently captured title states agreed on goals and counters but differed on full State hashes. The shared-input stock run independently reproduced all three of that earlier carry run's full hashes, and shared-input carry matched stock again. The earlier discrepancy does not reproduce under matched inputs.
 
 This stock→carry run measured 81.640→68.852 s to title and 74.0525→61.2867 s on the Buddy asynchronous pipeline. A separate carry→stock run saw 68.959 vs 82.737 s to title and 61.369 vs 75.149 s on Buddy. These are local PC2 measurements, not portable guarantees.
+
+## Ordinary muted opening
+
+The unchanged carry source SHA-256 f87ba8c40f3bbce3aa9787bfc193cf173e23dcd9f5f0852fa495c9324559d1ed also passed a fresh headless Chrome opening using ordinary CDP click, movement, fire and reload inputs, not the controlled GPU fixture. After 31.783 s simulated: 4.088 m movement, 345 shots, 68 kills, all 108 voices loaded, no game/browser errors. Tab and speech fallback were silent; the existing mute and pause lifecycle controls also passed. This is a single candidate smoke, not a matched full-game frame benchmark.
+
+    node validation/voice-combined-chrome-pc2.mjs . <new-existing-output-directory>
+
+Unverified: longer real combat, real prop door occlusion during Buddy tactics, completed revive/heal interactions, frame pacing outside the isolated pass, other GPUs/browsers and device builds. No main, production or Android changes.

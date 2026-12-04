@@ -1,0 +1,367 @@
+{
+  "label": "base",
+  "variant": "base",
+  "sha": "da9944078bf6be5759355918a3a0ea744bd0ca73084a0de1e72d77c68b746038",
+  "query": "?seed=73129&diagnostics=1",
+  "chrome": "Chrome/158.0.8127.108",
+  "titleMs": 85406,
+  "titleInPageMs": 85402.79999999702,
+  "report": {
+    "completed": 61,
+    "total": 61,
+    "history": [
+      {
+        "key": "world",
+        "completed": 1,
+        "percent": 1
+      },
+      {
+        "key": "adapter",
+        "completed": 2,
+        "percent": 3
+      },
+      {
+        "key": "device",
+        "completed": 3,
+        "percent": 4
+      },
+      {
+        "key": "canvas",
+        "completed": 4,
+        "percent": 6
+      },
+      {
+        "key": "buffers",
+        "completed": 5,
+        "percent": 8
+      },
+      {
+        "key": "compute:melee8",
+        "completed": 6,
+        "percent": 9
+      },
+      {
+        "key": "compute:fracture8",
+        "completed": 7,
+        "percent": 11
+      },
+      {
+        "key": "compute:wreckBoxes8",
+        "completed": 8,
+        "percent": 13
+      },
+      {
+        "key": "compute:aim3",
+        "completed": 9,
+        "percent": 14
+      },
+      {
+        "key": "compute:boxes",
+        "completed": 10,
+        "percent": 16
+      },
+      {
+        "key": "compute:buddy",
+        "completed": 11,
+        "percent": 18
+      },
+      {
+        "key": "compute:doors7",
+        "completed": 12,
+        "percent": 19
+      },
+      {
+        "key": "compute:squadNav7",
+        "completed": 13,
+        "percent": 21
+      },
+      {
+        "key": "compute:dynamic",
+        "completed": 14,
+        "percent": 22
+      },
+      {
+        "key": "compute:crowd",
+        "completed": 15,
+        "percent": 24
+      },
+      {
+        "key": "compute:lightTiles",
+        "completed": 16,
+        "percent": 26
+      },
+      {
+        "key": "compute:lights",
+        "completed": 17,
+        "percent": 27
+      },
+      {
+        "key": "compute:navRelax",
+        "completed": 18,
+        "percent": 29
+      },
+      {
+        "key": "compute:navInit",
+        "completed": 19,
+        "percent": 31
+      },
+      {
+        "key": "compute:navPublish",
+        "completed": 20,
+        "percent": 32
+      },
+      {
+        "key": "compute:navCheck",
+        "completed": 21,
+        "percent": 34
+      },
+      {
+        "key": "compute:crush30",
+        "completed": 22,
+        "percent": 36
+      },
+      {
+        "key": "compute:civilians30",
+        "completed": 23,
+        "percent": 37
+      },
+      {
+        "key": "compute:groupClear",
+        "completed": 24,
+        "percent": 39
+      },
+      {
+        "key": "compute:support",
+        "completed": 25,
+        "percent": 40
+      },
+      {
+        "key": "compute:collapse",
+        "completed": 26,
+        "percent": 42
+      },
+      {
+        "key": "compute:props",
+        "completed": 27,
+        "percent": 44
+      },
+      {
+        "key": "compute:meshReset",
+        "completed": 28,
+        "percent": 45
+      },
+      {
+        "key": "compute:drip",
+        "completed": 29,
+        "percent": 47
+      },
+      {
+        "key": "compute:mesh",
+        "completed": 30,
+        "percent": 49
+      },
+      {
+        "key": "compute:faces",
+        "completed": 31,
+        "percent": 50
+      },
+      {
+        "key": "compute:faceFinalize",
+        "completed": 32,
+        "percent": 52
+      },
+      {
+        "key": "compute:fx6",
+        "completed": 33,
+        "percent": 54
+      },
+      {
+        "key": "compute:begin",
+        "completed": 34,
+        "percent": 55
+      },
+      {
+        "key": "compute:mission5",
+        "completed": 35,
+        "percent": 57
+      },
+      {
+        "key": "compute:gridZ",
+        "completed": 36,
+        "percent": 59
+      },
+      {
+        "key": "compute:init",
+        "completed": 37,
+        "percent": 60
+      },
+      {
+        "key": "compute:world",
+        "completed": 38,
+        "percent": 62
+      },
+      {
+        "key": "compute:zombies",
+        "completed": 39,
+        "percent": 63
+      },
+      {
+        "key": "compute:prepare",
+        "completed": 40,
+        "percent": 65
+      },
+      {
+        "key": "compute:spawn",
+        "completed": 41,
+        "percent": 67
+      },
+      {
+        "key": "compute:gridP",
+        "completed": 42,
+        "percent": 68
+      },
+      {
+        "key": "compute:integrate",
+        "completed": 43,
+        "percent": 70
+      },
+      {
+        "key": "compute:solve",
+        "completed": 44,
+        "percent": 72
+      },
+      {
+        "key": "compute:bullet3",
+        "completed": 45,
+        "percent": 73
+      },
+      {
+        "key": "compute:finalize",
+        "completed": 46,
+        "percent": 75
+      },
+      {
+        "key": "shader:render",
+        "completed": 47,
+        "percent": 77
+      },
+      {
+        "key": "shader:post",
+        "completed": 48,
+        "percent": 78
+      },
+      {
+        "key": "shader:ui",
+        "completed": 49,
+        "percent": 80
+      },
+      {
+        "key": "render:shadow",
+        "completed": 50,
+        "percent": 81
+      },
+      {
+        "key": "render:voxel",
+        "completed": 51,
+        "percent": 83
+      },
+      {
+        "key": "render:faces",
+        "completed": 52,
+        "percent": 85
+      },
+      {
+        "key": "render:face-shadow",
+        "completed": 53,
+        "percent": 86
+      },
+      {
+        "key": "render:post",
+        "completed": 54,
+        "percent": 88
+      },
+      {
+        "key": "render:ui",
+        "completed": 55,
+        "percent": 90
+      },
+      {
+        "key": "render-resources",
+        "completed": 56,
+        "percent": 91
+      },
+      {
+        "key": "bindings",
+        "completed": 57,
+        "percent": 93
+      },
+      {
+        "key": "reset",
+        "completed": 58,
+        "percent": 95
+      },
+      {
+        "key": "input",
+        "completed": 59,
+        "percent": 96
+      },
+      {
+        "key": "gpu-ready",
+        "completed": 60,
+        "percent": 98
+      },
+      {
+        "key": "first-frame",
+        "completed": 61,
+        "percent": 100
+      }
+    ],
+    "adapter": {
+      "vendor": "nvidia",
+      "architecture": "blackwell",
+      "device": "",
+      "description": ""
+    },
+    "errors": [],
+    "readyState": "ready",
+    "buddyTrace": [
+      {
+        "stage": "createShaderModule-call",
+        "ms": 1302.2999999970198,
+        "chars": 83699
+      },
+      {
+        "stage": "shader-input",
+        "ms": 1302.3999999985099,
+        "noGoap": false,
+        "chars": 83699
+      },
+      {
+        "stage": "createShaderModule-return",
+        "ms": 1302.6000000014901
+      },
+      {
+        "stage": "getCompilationInfo-call",
+        "ms": 1302.6000000014901
+      },
+      {
+        "stage": "getCompilationInfo-resolve",
+        "ms": 1339.1000000014901,
+        "messages": 0
+      },
+      {
+        "stage": "createComputePipelineAsync-call",
+        "ms": 1339.1000000014901,
+        "entry": "update"
+      },
+      {
+        "stage": "createComputePipelineAsync-return",
+        "ms": 1339.2000000029802
+      },
+      {
+        "stage": "createComputePipelineAsync-resolve",
+        "ms": 79069.5
+      }
+    ]
+  }
+}

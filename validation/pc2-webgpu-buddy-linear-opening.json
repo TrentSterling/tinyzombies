@@ -1,0 +1,303 @@
+{
+  "label": "voice-combined",
+  "sha": "0ca54f7fde12ea88917ed49881d10e6e71898f0113ea4aa6e45101dc52312619",
+  "query": "?seed=73129&diagnostics=1",
+  "chrome": "Chrome/158.0.8127.108",
+  "titleMs": 65958,
+  "readyInPageMs": 65955.10000000894,
+  "firstDecodeAfterPlayMs": -65728.30000001192,
+  "lastDecodeAfterPlayMs": 222.79999999701977,
+  "decoded": 151,
+  "decodePeak": 4,
+  "pendingFetchPeak": 4,
+  "serverOggPeak": 4,
+  "frameGapP95": 16.80000000000291,
+  "frameGapMax": 50,
+  "initial": {
+    "p": [
+      -64,
+      0,
+      52,
+      100
+    ],
+    "audio": "running"
+  },
+  "after": {
+    "p": [
+      -60.7598762512207,
+      0,
+      49.506534576416016,
+      100
+    ],
+    "sim": 31.849716186523438,
+    "frame": 1916,
+    "kills": 66,
+    "alive": 8126,
+    "shots": 359,
+    "spawned": 343,
+    "voice": 108,
+    "expected": 108,
+    "debug": {
+      "audioAvailable": true,
+      "counts": {
+        "played": 4,
+        "skipped": 9
+      },
+      "events": [
+        {
+          "t": 0.27,
+          "status": "played",
+          "cue": "level_1_zombie_panic",
+          "reason": "recorded",
+          "take": "level_1_zombie_panic"
+        },
+        {
+          "t": 1.52,
+          "status": "skipped",
+          "cue": "neighborly",
+          "reason": "speech spacing",
+          "take": ""
+        },
+        {
+          "t": 2.52,
+          "status": "skipped",
+          "cue": "block_party",
+          "reason": "speech spacing",
+          "take": ""
+        },
+        {
+          "t": 3.77,
+          "status": "played",
+          "cue": "lawn_massacre",
+          "reason": "recorded",
+          "take": "lawn_massacre"
+        },
+        {
+          "t": 4.6,
+          "status": "skipped",
+          "cue": "reloading",
+          "reason": "speech spacing",
+          "take": ""
+        },
+        {
+          "t": 6.68,
+          "status": "played",
+          "cue": "cul_de_sac_carnage",
+          "reason": "recorded",
+          "take": "cul_de_sac_carnage"
+        },
+        {
+          "t": 8.18,
+          "status": "skipped",
+          "cue": "h_o_a_violation",
+          "reason": "speech spacing",
+          "take": ""
+        },
+        {
+          "t": 8.77,
+          "status": "skipped",
+          "cue": "reloading",
+          "reason": "speech spacing",
+          "take": ""
+        },
+        {
+          "t": 12.27,
+          "status": "played",
+          "cue": "reloading",
+          "reason": "recorded",
+          "take": "reloading"
+        },
+        {
+          "t": 16.35,
+          "status": "skipped",
+          "cue": "reloading",
+          "reason": "line cooldown",
+          "take": ""
+        },
+        {
+          "t": 20.1,
+          "status": "skipped",
+          "cue": "reloading",
+          "reason": "line cooldown",
+          "take": ""
+        },
+        {
+          "t": 24.18,
+          "status": "skipped",
+          "cue": "reloading",
+          "reason": "line cooldown",
+          "take": ""
+        },
+        {
+          "t": 28.18,
+          "status": "skipped",
+          "cue": "reloading",
+          "reason": "line cooldown",
+          "take": ""
+        }
+      ],
+      "director": null,
+      "ammo": {
+        "kind": "gun",
+        "selected": 0,
+        "mag": 7,
+        "reserve": 67,
+        "reloadSeconds": 0,
+        "state": "ready",
+        "label": ""
+      }
+    },
+    "errors": [],
+    "stopped": false,
+    "fps": 60.006448128858885,
+    "gpuMs": 6.578304,
+    "adapter": {
+      "vendor": "nvidia",
+      "architecture": "blackwell",
+      "device": "",
+      "description": ""
+    },
+    "target": {
+      "d": 15.597145828162796,
+      "s": [
+        56.225095060543936,
+        291.72603893199977
+      ]
+    }
+  },
+  "voiceEvents": [
+    {
+      "t": 0.27,
+      "status": "played",
+      "cue": "level_1_zombie_panic",
+      "reason": "recorded",
+      "take": "level_1_zombie_panic"
+    },
+    {
+      "t": 1.52,
+      "status": "skipped",
+      "cue": "neighborly",
+      "reason": "speech spacing",
+      "take": ""
+    },
+    {
+      "t": 2.52,
+      "status": "skipped",
+      "cue": "block_party",
+      "reason": "speech spacing",
+      "take": ""
+    },
+    {
+      "t": 3.77,
+      "status": "played",
+      "cue": "lawn_massacre",
+      "reason": "recorded",
+      "take": "lawn_massacre"
+    },
+    {
+      "t": 4.6,
+      "status": "skipped",
+      "cue": "reloading",
+      "reason": "speech spacing",
+      "take": ""
+    },
+    {
+      "t": 6.68,
+      "status": "played",
+      "cue": "cul_de_sac_carnage",
+      "reason": "recorded",
+      "take": "cul_de_sac_carnage"
+    },
+    {
+      "t": 8.18,
+      "status": "skipped",
+      "cue": "h_o_a_violation",
+      "reason": "speech spacing",
+      "take": ""
+    },
+    {
+      "t": 8.77,
+      "status": "skipped",
+      "cue": "reloading",
+      "reason": "speech spacing",
+      "take": ""
+    },
+    {
+      "t": 12.27,
+      "status": "played",
+      "cue": "reloading",
+      "reason": "recorded",
+      "take": "reloading"
+    },
+    {
+      "t": 16.35,
+      "status": "skipped",
+      "cue": "reloading",
+      "reason": "line cooldown",
+      "take": ""
+    },
+    {
+      "t": 20.1,
+      "status": "skipped",
+      "cue": "reloading",
+      "reason": "line cooldown",
+      "take": ""
+    },
+    {
+      "t": 24.18,
+      "status": "skipped",
+      "cue": "reloading",
+      "reason": "line cooldown",
+      "take": ""
+    },
+    {
+      "t": 28.18,
+      "status": "skipped",
+      "cue": "reloading",
+      "reason": "line cooldown",
+      "take": ""
+    }
+  ],
+  "reloadInputs": 5,
+  "issues": [],
+  "lifecycle": {
+    "loaded": 108,
+    "firstDecoded": [
+      "reloading",
+      "level_1_zombie_panic",
+      "neighbors_are_trapped_in_their_homes_walk_them_to_the_fallout_sh",
+      "somebody_left_a_wheel_of_cheddar_in_the_cul_de_sac_walk_into_it_"
+    ],
+    "lastDecoded": [
+      "brenda_is_safe_take_01",
+      "brenda_is_safe_take_03",
+      "brenda_joined_the_squad_take_03",
+      "brenda_joined_the_squad_take_01"
+    ],
+    "tail": "brenda_is_safe_take_01",
+    "muteBefore": {
+      "playing": true,
+      "duration": 2.7495416666666666
+    },
+    "muteAfter": {
+      "muted": true,
+      "playing": false,
+      "speech": false
+    },
+    "resume": {
+      "muted": false,
+      "playing": false,
+      "speech": false
+    },
+    "speechBefore": {
+      "speaking": true,
+      "cancels": 3
+    },
+    "speechAfter": {
+      "paused": true,
+      "speaking": false,
+      "cancels": 4,
+      "errors": []
+    }
+  }
+}

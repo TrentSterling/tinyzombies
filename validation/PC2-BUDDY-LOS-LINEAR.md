@@ -21,3 +21,9 @@ PC2 Chrome 158.0.8127.108, Nvidia Blackwell. Candidate first, stock second, sepa
 | Stock | 74.428 s | 82.121 s |
 
 The measured improvement was 8.356 s (11.2%) on the Buddy promise in this ordered pair, not the larger result of disabling LOS. Reverse-order repetition and gameplay/GPU parity remain required for release. Five old suites (navigation, code-red navigation, deadweight navigation, heal validity, revive priority) fail in both arms with stale fixture script-count assumptions or an absent mocked mapleEasy94 symbol. Those runs are not parity passes.
+
+## Opening smoke and release gates
+
+The exact candidate SHA also completed a fresh muted PC2 Chrome normal opening driven through input: 31.850 s simulated, 4.088 m movement, 359 shots, 66 kills, no game/browser errors, all 108 voices loaded, existing mute/pause behavior verified. This is a single smoke test, not a matched replay, NPC tactical test, or frame-time comparison.
+
+The linear helper introduces per-voxel integer division/remainder and may trade cold compile time for GPU time during crowded encounters. Before promotion, run paired steady-state GPU/frame timing in visibility-heavy gameplay and actual GPU query equivalence across dynamic doors, static voxel edges and empty ranges, then match targeting, revive/heal and occlusion behavior. An exact follow-up worth comparing is a single counted loop with carry through x, z and y cursors; this retains visit order without per-cell division/remainder. Do not assume it will also compile faster.

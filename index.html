@@ -2999,9 +2999,28 @@ fn validHealPatient21(patientId21:i32,healer:u32,healerHP:f32)->bool {
  if(patientId21== -1){return S.pos.w>0.0&&S.player7.x<=0.0;}
  let patient=u32(patientId21);return select(S.team7[patient].p.w,healerHP,patient==healer)>0.0&&S.botLife13[patient].y<.5;
 }
+fn blockedLos7(p:vec3f,h:vec3f)->bool {
+ if(any(abs(p.xz)+h.xz>vec2f(HALF-.2))){return true;}
+ if(p.y-h.y<3.0&&p.y+h.y>=0.0){
+  let low=u32(clamp(floor((p.y-h.y)*4.0),0.0,11.0));let high=u32(clamp(floor((p.y+h.y)*4.0),0.0,11.0));let mask=((1u<<(high+1u))-1u)^((1u<<low)-1u);
+  let lo=clamp(vec2i(floor((p.xz-h.xz+HALF)*2.0)),vec2i(0),vec2i(DYNAMIC_GRID-1));let hi=clamp(vec2i(floor((p.xz+h.xz+HALF)*2.0)),vec2i(0),vec2i(DYNAMIC_GRID-1));
+  let width=hi.x-lo.x+1;let depth=hi.y-lo.y+1;
+  if(width>0&&depth>0){for(var j=0;j<width*depth;j++){
+   let x=lo.x+j%width;let z=lo.y+j/width;
+   if((O[DYNAMIC_OFFSET+u32(x+DYNAMIC_GRID*z)]&mask)!=0u){return true;}
+  }}
+ }
+ let lo=max(vec3i(0),vec3i(floor((p-h+vec3f(HALF,0,HALF))*4.0)));let hi=min(vec3i(WG-1,11,WG-1),vec3i(floor((p+h+vec3f(HALF,0,HALF))*4.0)));
+ let width=hi.x-lo.x+1;let height=hi.y-lo.y+1;let depth=hi.z-lo.z+1;
+ if(width>0&&height>0&&depth>0){let plane=width*depth;for(var j=0;j<plane*height;j++){
+  let x=lo.x+j%width;let z=lo.z+(j/width)%depth;let y=lo.y+j/plane;
+  if(occAt(vec3i(x,y,z))>0u){return true;}
+ }}
+ return false;
+}
 fn clearSegment7(a:vec3f,b:vec3f,pad:f32)->bool {
  let delta=b-a;let d=length(delta);if(d<.05){return true;}let steps=min(112u,u32(ceil(d/.35)));let dir=delta/f32(max(1u,steps));
- for(var n=1u;n<steps;n++){let q=a+dir*f32(n);if(blocked(q,vec3f(pad,.06,pad))){return false;}}return true;
+ for(var n=1u;n<steps;n++){let q=a+dir*f32(n);if(blockedLos7(q,vec3f(pad,.06,pad))){return false;}}return true;
 }
 fn threatNear7(point:vec2f,rad:f32)->f32 {var risk=0.0;let lx0=clamp(i32(floor(point.x-rad+HALF)),0,191);let lz0=clamp(i32(floor(point.y-rad+HALF)),0,191);let hx0=clamp(i32(floor(point.x+rad+HALF)),0,191);let hz0=clamp(i32(floor(point.y+rad+HALF)),0,191);for(var cz0=lz0;cz0<=hz0;cz0++){for(var cx0=lx0;cx0<=hx0;cx0++){var it0=H[u32(cx0+192*cz0)];for(var g0=0u;g0<256u&&it0>0u;g0++){let z=it0-1u;it0=H[ZHEADS+z];let e=Z[z];if(e.p.w>0.0&&e.v.w>0.0&&distance(e.p.xz,point)<rad&&clearSegment7(e.p.xyz+vec3f(0,.5,0),vec3f(point.x,.4,point.y),.02)){risk+=select(1.0,3.0,e.extraData.z==6.0);}}}}return risk;}
 fn danger7(p:vec2f)->vec4f {

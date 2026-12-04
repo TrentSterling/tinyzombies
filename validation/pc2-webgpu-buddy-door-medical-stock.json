@@ -1,0 +1,488 @@
+{
+  "sha": "da9944078bf6be5759355918a3a0ea744bd0ca73084a0de1e72d77c68b746038",
+  "query": "?seed=73129&diagnostics=1",
+  "chrome": "Chrome/158.0.8127.108",
+  "medical": {
+    "seed": 73129,
+    "stage": 6,
+    "door": {
+      "slot": 86,
+      "x": -60.25,
+      "z": 52,
+      "word": 113735
+    },
+    "scenarios": {
+      "healClosed": {
+        "baseline": {
+          "ticks": 0,
+          "hp": 26,
+          "down": 0,
+          "pos": [
+            -60.779998779296875,
+            52
+          ],
+          "mission": [
+            0,
+            -1
+          ],
+          "kit": 1,
+          "botHP": 100,
+          "bot": [
+            -59.720001220703125,
+            52
+          ],
+          "goal": 3,
+          "action": 5,
+          "progress": 0,
+          "revives": 0,
+          "heals": 0,
+          "toggles": 0,
+          "mask": 255,
+          "closed": 1,
+          "doorY": 1
+        },
+        "blockedStart": {
+          "ticks": 1,
+          "hp": 26,
+          "down": 0,
+          "pos": [
+            -60.779998779296875,
+            52
+          ],
+          "mission": [
+            8,
+            86
+          ],
+          "kit": 1,
+          "botHP": 100,
+          "bot": [
+            -59.720001220703125,
+            52
+          ],
+          "goal": 3,
+          "action": 5,
+          "progress": 0,
+          "revives": 0,
+          "heals": 0,
+          "toggles": 0,
+          "mask": 255,
+          "closed": 1,
+          "doorY": 1
+        },
+        "blockedEnd": {
+          "ticks": 90,
+          "hp": 26,
+          "down": 0,
+          "pos": [
+            -60.779998779296875,
+            52
+          ],
+          "mission": [
+            8,
+            86
+          ],
+          "kit": 1,
+          "botHP": 100,
+          "bot": [
+            -59.720001220703125,
+            52
+          ],
+          "goal": 3,
+          "action": 5,
+          "progress": 0,
+          "revives": 0,
+          "heals": 0,
+          "toggles": 0,
+          "mask": 255,
+          "closed": 1,
+          "doorY": 1
+        }
+      },
+      "reviveClosed": {
+        "baseline": {
+          "ticks": 0,
+          "hp": 0,
+          "down": 40,
+          "pos": [
+            -60.779998779296875,
+            52
+          ],
+          "mission": [
+            0,
+            -1
+          ],
+          "kit": 1,
+          "botHP": 100,
+          "bot": [
+            -59.720001220703125,
+            52
+          ],
+          "goal": 2,
+          "action": 4,
+          "progress": 0,
+          "revives": 0,
+          "heals": 0,
+          "toggles": 0,
+          "mask": 255,
+          "closed": 1,
+          "doorY": 1
+        },
+        "blockedStart": {
+          "ticks": 1,
+          "hp": 0,
+          "down": 39.96666717529297,
+          "pos": [
+            -60.779998779296875,
+            52
+          ],
+          "mission": [
+            8,
+            86
+          ],
+          "kit": 1,
+          "botHP": 100,
+          "bot": [
+            -59.720001220703125,
+            52
+          ],
+          "goal": 2,
+          "action": 4,
+          "progress": 0,
+          "revives": 0,
+          "heals": 0,
+          "toggles": 0,
+          "mask": 255,
+          "closed": 1,
+          "doorY": 1
+        },
+        "blockedEnd": {
+          "ticks": 90,
+          "hp": 0,
+          "down": 37.00004577636719,
+          "pos": [
+            -60.779998779296875,
+            52
+          ],
+          "mission": [
+            8,
+            86
+          ],
+          "kit": 1,
+          "botHP": 100,
+          "bot": [
+            -59.720001220703125,
+            52
+          ],
+          "goal": 2,
+          "action": 4,
+          "progress": 0,
+          "revives": 0,
+          "heals": 0,
+          "toggles": 0,
+          "mask": 255,
+          "closed": 1,
+          "doorY": 1
+        }
+      },
+      "healOpen": {
+        "baseline": {
+          "ticks": 0,
+          "hp": 26,
+          "down": 0,
+          "pos": [
+            -60.779998779296875,
+            52
+          ],
+          "mission": [
+            0,
+            -1
+          ],
+          "kit": 1,
+          "botHP": 100,
+          "bot": [
+            -59.720001220703125,
+            52
+          ],
+          "goal": 3,
+          "action": 5,
+          "progress": 0,
+          "revives": 0,
+          "heals": 0,
+          "toggles": 0,
+          "mask": 255,
+          "closed": 1,
+          "doorY": 1
+        },
+        "toggle": {
+          "ticks": 1,
+          "hp": 26,
+          "down": 0,
+          "pos": [
+            -60.779998779296875,
+            52
+          ],
+          "mission": [
+            8,
+            86
+          ],
+          "kit": 1,
+          "botHP": 100,
+          "bot": [
+            -59.720001220703125,
+            52
+          ],
+          "goal": 3,
+          "action": 5,
+          "progress": 0,
+          "revives": 0,
+          "heals": 0,
+          "toggles": 1,
+          "mask": 3584,
+          "closed": 0,
+          "doorY": 3.4000000953674316
+        },
+        "next": {
+          "ticks": 2,
+          "hp": 26,
+          "down": 0,
+          "pos": [
+            -60.779998779296875,
+            52
+          ],
+          "mission": [
+            8,
+            86
+          ],
+          "kit": 1,
+          "botHP": 100,
+          "bot": [
+            -59.720001220703125,
+            52
+          ],
+          "goal": 3,
+          "action": 5,
+          "progress": 0.03333333507180214,
+          "revives": 0,
+          "heals": 0,
+          "toggles": 1,
+          "mask": 3584,
+          "closed": 0,
+          "doorY": 3.4000000953674316
+        },
+        "done": {
+          "ticks": 50,
+          "hp": 100,
+          "down": 0,
+          "pos": [
+            -60.779998779296875,
+            52
+          ],
+          "mission": [
+            8,
+            86
+          ],
+          "kit": 0,
+          "botHP": 100,
+          "bot": [
+            -59.720001220703125,
+            52
+          ],
+          "goal": 3,
+          "action": 5,
+          "progress": 0,
+          "revives": 0,
+          "heals": 1,
+          "toggles": 1,
+          "mask": 3584,
+          "closed": 0,
+          "doorY": 3.4000000953674316
+        },
+        "settled": {
+          "ticks": 62,
+          "hp": 100,
+          "down": 0,
+          "pos": [
+            -60.779998779296875,
+            52
+          ],
+          "mission": [
+            8,
+            86
+          ],
+          "kit": 0,
+          "botHP": 100,
+          "bot": [
+            -59.973445892333984,
+            52.65802764892578
+          ],
+          "goal": 0,
+          "action": 11,
+          "progress": 0,
+          "revives": 0,
+          "heals": 1,
+          "toggles": 1,
+          "mask": 3584,
+          "closed": 0,
+          "doorY": 3.4000000953674316
+        }
+      },
+      "reviveOpen": {
+        "baseline": {
+          "ticks": 0,
+          "hp": 100,
+          "down": 0,
+          "pos": [
+            -60.779998779296875,
+            52
+          ],
+          "mission": [
+            0,
+            -1
+          ],
+          "kit": 1,
+          "botHP": 100,
+          "bot": [
+            -59.720001220703125,
+            52
+          ],
+          "goal": 0,
+          "action": 0,
+          "progress": 0,
+          "revives": 0,
+          "heals": 0,
+          "toggles": 0,
+          "mask": 255,
+          "closed": 1,
+          "doorY": 1
+        },
+        "toggle": {
+          "ticks": 1,
+          "hp": 100,
+          "down": 0,
+          "pos": [
+            -60.779998779296875,
+            52
+          ],
+          "mission": [
+            8,
+            86
+          ],
+          "kit": 1,
+          "botHP": 100,
+          "bot": [
+            -59.70458221435547,
+            52.105125427246094
+          ],
+          "goal": 0,
+          "action": 11,
+          "progress": 0,
+          "revives": 0,
+          "heals": 0,
+          "toggles": 1,
+          "mask": 3584,
+          "closed": 0,
+          "doorY": 3.4000000953674316
+        },
+        "next": {
+          "ticks": 2,
+          "hp": 0,
+          "down": 39.96666717529297,
+          "pos": [
+            -60.779998779296875,
+            52
+          ],
+          "mission": [
+            8,
+            86
+          ],
+          "kit": 1,
+          "botHP": 100,
+          "bot": [
+            -59.68916320800781,
+            52.21025085449219
+          ],
+          "goal": 0,
+          "action": 11,
+          "progress": 0,
+          "revives": 0,
+          "heals": 0,
+          "toggles": 1,
+          "mask": 3584,
+          "closed": 0,
+          "doorY": 3.4000000953674316
+        },
+        "done": {
+          "ticks": 86,
+          "hp": 60,
+          "down": 0,
+          "pos": [
+            -60.779998779296875,
+            52
+          ],
+          "mission": [
+            8,
+            86
+          ],
+          "kit": 1,
+          "botHP": 100,
+          "bot": [
+            -59.898807525634766,
+            52.506370544433594
+          ],
+          "goal": 2,
+          "action": 4,
+          "progress": 0,
+          "revives": 1,
+          "heals": 0,
+          "toggles": 1,
+          "mask": 3584,
+          "closed": 0,
+          "doorY": 3.4000000953674316
+        },
+        "settled": {
+          "ticks": 98,
+          "hp": 60,
+          "down": 0,
+          "pos": [
+            -60.779998779296875,
+            52
+          ],
+          "mission": [
+            8,
+            86
+          ],
+          "kit": 1,
+          "botHP": 100,
+          "bot": [
+            -59.898807525634766,
+            52.506370544433594
+          ],
+          "goal": 3,
+          "action": 5,
+          "progress": 0.2666666805744171,
+          "revives": 1,
+          "heals": 0,
+          "toggles": 1,
+          "mask": 3584,
+          "closed": 0,
+          "doorY": 3.4000000953674316
+        }
+      }
+    },
+    "gates": {
+      "closedHeal": true,
+      "closedRevive": true,
+      "realToggle": true,
+      "nextTickOnly": true,
+      "completedHeal": true,
+      "completedRevive": true
+    },
+    "errors": []
+  },
+  "adapter": {
+    "vendor": "nvidia",
+    "architecture": "blackwell",
+    "device": "",
+    "description": ""
+  }
+}

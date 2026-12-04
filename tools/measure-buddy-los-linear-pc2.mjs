@@ -3,6 +3,7 @@ import http from 'node:http';
 import path from 'node:path';
 import {spawn,execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
+import {doorMedical} from './buddy-door-medical-fixture-pc2.mjs';
 import {buddyCombat} from './buddy-combat-fixture-pc2.mjs';
 const repo=process.argv[2],out=process.argv[3];
 const chrome='C:/Program Files/Google/Chrome/Application/chrome.exe';
@@ -45,7 +46,7 @@ async function run(label,variant,playSecs){
  const version=await (await fetch(cdp+'/json/version')).json(),targets=await (await fetch(cdp+'/json/list')).json();
  browser=await connect(version.webSocketDebuggerUrl);page=await connect(targets.find(x=>x.type==='page').webSocketDebuggerUrl);
  const P=page.call;
- const evaljs=async expression=>{const x=await P('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true},20000);if(x.exceptionDetails)throw Error(JSON.stringify(x.exceptionDetails));return x.result.value;};
+ const evaljs=async expression=>{const x=await P('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true},90000);if(x.exceptionDetails)throw Error(JSON.stringify(x.exceptionDetails));return x.result.value;};
  await P('Runtime.enable');await P('Network.enable');await P('Network.setCacheDisabled',{cacheDisabled:true});await P('Page.enable');
  await P('Emulation.setDeviceMetricsOverride',{width:1280,height:720,deviceScaleFactor:1,mobile:false});
  await P('Page.addScriptToEvaluateOnNewDocument',{source:`
@@ -99,7 +100,9 @@ async function run(label,variant,playSecs){
  const combat=process.argv.includes('--combat')?await evaljs('('+buddyCombat.toString()+')('+JSON.stringify(sharedCombatInput??null)+')'):null;
  if(combat){sharedCombatInput=combat.input;delete combat.input;}
  if(combat?.errors?.length)throw Error(JSON.stringify(combat));
- const summary={label,variant,sha,combat,query:new URL(url).search,chrome:version.Browser,titleMs,titleInPageMs:ready.ms,report};
+ const medical=process.argv.includes('--door-medical')?await evaljs('('+doorMedical.toString()+')()'):null;
+ if(medical&&page.issues.length)throw Error('Door/medical browser errors: '+JSON.stringify(page.issues));
+ const summary={label,variant,sha,combat,medical,query:new URL(url).search,chrome:version.Browser,titleMs,titleInPageMs:ready.ms,report};
  fs.writeFileSync(path.join(out,label+'.json'),JSON.stringify(summary,null,2));console.log(JSON.stringify({label,titleMs,titleInPageMs:ready.ms,combat:combat?.rows,adapter:report.adapter,completed:report.completed,buddyTrace:report.buddyTrace}));
   return summary;
  }finally{
@@ -109,8 +112,14 @@ async function run(label,variant,playSecs){
 }
 try{
  const order=process.argv.includes('reverse')?['base','linear']:['linear','base'];
- const pair=[];for(const variant of order)pair.push(await run(variant,variant,0));
- if(pair[0].combat){
+ const pair=[];for(const variant of process.argv.includes('--stock-only')?['base']:process.argv.includes('--carry-only')?['linear']:order)pair.push(await run(variant,variant,0));
+ if(pair[0].medical){
+  for(const r of pair){
+   if(!r.medical.gates||!Object.values(r.medical.gates).every(Boolean)||r.medical.errors.length)throw Error('Door/medical gates failed: '+JSON.stringify(r.medical));
+  }
+  if(pair.length===2&&JSON.stringify(pair[0].medical)!==JSON.stringify(pair[1].medical))throw Error('Door/medical selected results differed across builds');
+ }
+ if(pair.length===2&&pair[0].combat){
   const [a,b]=pair.map(r=>r.combat);
   if(a.inputStateSha!==b.inputStateSha||a.inputUniformSha!==b.inputUniformSha)throw Error('Unmatched Buddy fixture inputs');
   for(const [k,row] of Object.entries(a.rows)){

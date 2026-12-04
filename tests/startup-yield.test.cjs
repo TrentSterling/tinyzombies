@@ -41,3 +41,20 @@ test('stopping during mandatory waits prevents work and ready',async()=>{
 test('duplicate keys, repeated work and unfinished finish retain validation',async()=>{
  const h=harness();assert.throws(()=>vm.runInContext("createStartup93(['a','a'])",h.c),/Duplicate/);const s=h.make(2);await h.settle(s.run('s0','ok',()=>{}));await assert.rejects(s.run('s0','again',()=>{}),/Unexpected/);await assert.rejects(s.finish(),/unfinished/);
 });
+
+test('priority worker pool keeps two jobs in flight and refills the first free lane',async()=>{
+ const h=harness(),s=h.make(4),start=[],r={};const keys=['s0','s1','s2','s3'];
+ const p=s.runPool(keys.map(k=>[k,k,()=>new Promise(resolve=>{start.push(k);r[k]=resolve;})]));
+ await h.flush();assert.deepEqual(start,['s0','s1']);assert.equal(s.state.completed,0);
+ r.s1();await h.tick();assert.deepEqual(start,['s0','s1','s2']);assert.equal(s.state.completed,1);
+ r.s2();await h.tick();assert.deepEqual(start,keys);r.s3();r.s0();
+ await h.settle(p);await h.settle(s.finish());assert.deepEqual(Array.from(s.state.history,e=>e.key),['s1','s2','s3','s0']);
+ assert.equal(s.state.percent,100);assert.equal(h.boot.hidden,true);
+});
+test('priority worker pool stops refilling after the compiler rejects',async()=>{
+ const h=harness(),s=h.make(3),start=[],r={};const keys=['s0','s1','s2'];
+ const p=s.runPool(keys.map(k=>[k,k,()=>new Promise((resolve,reject)=>{start.push(k);r[k]={resolve,reject};})]));
+ const fail=assert.rejects(p,/compile failed/);await h.flush();r.s1.reject(Error('compile failed'));await fail;
+ r.s0.resolve();await h.tick();assert.deepEqual(start,['s0','s1']);assert.equal(s.state.completed,0);
+ assert.equal(h.element('boot-status93').textContent,'s1');assert.equal(h.boot.hidden,false);
+});

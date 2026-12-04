@@ -1,0 +1,85 @@
+{
+  "baseline": "b458085f6e727ced30faf28712c3ea620469bcda",
+  "candidate": "Same live base with two-lane scheduler opt-in only.",
+  "method": "Nominal ABBA, each navigation in fresh isolated muted Chrome headless profile served from localhost; verified served HTML SHA, HTTP cache disabled, same seed 73129 and browser. Measure gameplay title-ready via __TINY_READY__ after 61 unique completed startup stages.",
+  "environment": "PC2, RTX 5070 Ti NVIDIA Blackwell, Chrome 158.0.8127.108. Other unrelated Unity operations not interrupted. One system point sample while compiling: GPU 1%, 6284 MiB, 51 C, CPU 15%. These are not full-session load traces.",
+  "samples": [
+    {
+      "label": "live-1",
+      "sourceSha256": "da9944078bf6be5759355918a3a0ea744bd0ca73084a0de1e72d77c68b746038",
+      "query": "?seed=73129&diagnostics=1",
+      "chromium": "Chrome/158.0.8127.108",
+      "inPageTitleMs": 96108.89999999851,
+      "wallTitleMs": 96112,
+      "steps": 61,
+      "adapter": {
+        "vendor": "nvidia",
+        "architecture": "blackwell",
+        "device": "",
+        "description": ""
+      },
+      "buddyCompletionIndex": 11,
+      "errors": [],
+      "caveat": null
+    },
+    {
+      "label": "pool-1",
+      "sourceSha256": "b838aed7d0b2f6d58541f431b68b795422f64824f4d830da16dbbe440d6bafad",
+      "query": "?seed=73129&diagnostics=1&startupqueue=pool",
+      "chromium": "Chrome/158.0.8127.108",
+      "inPageTitleMs": 83709.5,
+      "wallTitleMs": 83714,
+      "steps": 61,
+      "adapter": {
+        "vendor": "nvidia",
+        "architecture": "blackwell",
+        "device": "",
+        "description": ""
+      },
+      "buddyCompletionIndex": 46,
+      "errors": [],
+      "caveat": "Brief overlap from an extra isolated QA profile immediately closed. Exclude from clean paired estimate."
+    },
+    {
+      "label": "pool-2",
+      "sourceSha256": "b838aed7d0b2f6d58541f431b68b795422f64824f4d830da16dbbe440d6bafad",
+      "query": "?seed=73129&diagnostics=1&startupqueue=pool",
+      "chromium": "Chrome/158.0.8127.108",
+      "inPageTitleMs": 78842.60000000149,
+      "wallTitleMs": 78845,
+      "steps": 61,
+      "adapter": {
+        "vendor": "nvidia",
+        "architecture": "blackwell",
+        "device": "",
+        "description": ""
+      },
+      "buddyCompletionIndex": 46,
+      "errors": [],
+      "caveat": null
+    },
+    {
+      "label": "live-2",
+      "sourceSha256": "da9944078bf6be5759355918a3a0ea744bd0ca73084a0de1e72d77c68b746038",
+      "query": "?seed=73129&diagnostics=1",
+      "chromium": "Chrome/158.0.8127.108",
+      "inPageTitleMs": 83170.90000000596,
+      "wallTitleMs": 83174,
+      "steps": 61,
+      "adapter": {
+        "vendor": "nvidia",
+        "architecture": "blackwell",
+        "device": "",
+        "description": ""
+      },
+      "buddyCompletionIndex": 11,
+      "errors": [],
+      "caveat": null
+    }
+  ],
+  "cleanAdjacentPairImprovementMs": 4328.3,
+  "focusedTestsPassed": 34,
+  "observation": "First live still reported step 10/61 at 88762.9 ms since navigation, current=compute:buddy, no errors. Second pool still reported buddy at 57850.2 ms but 45/61 complete, then title at 78842.6 ms.",
+  "comparisonLimit": "Prior Dec 3 run used Chromium 158.0.8127.89, fresh profiles but unknown machine/cache parity. Not attributable to Chrome patch or GPU contention without an isolated comparison. No other adapter or Android evidence.",
+  "disposition": "Opt-in diagnostic branch only. Do not promote on this evidence. Long-tail startup remains unresolved."
+}

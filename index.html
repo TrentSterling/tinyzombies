@@ -5343,9 +5343,30 @@ function createStartup93(steps){
    }catch(error){if(!failed&&!stopped&&state.status!=='failed'){failed=true;show(item);}throw error;}
   }));
  }
+ async function runPool(items) {
+  guard();const keys=items.map(x=>x[0]);
+  if(new Set(keys).size!==keys.length||keys.some(k=>!pending.has(k)||done.has(k)))throw Error('Invalid startup queue');
+  let next=0, failed=false;
+  const active=new Map();
+  function show(key,label){state.current=key;state.label=label;paint();}
+  show(items[0][0],items[0][1]);await yieldProgress();guard();
+  async function worker(){
+   while(!failed&&next<items.length){
+    guard();const [key,label,work]=items[next++];active.set(key,label);
+    const t=performance.now();
+    try{
+     await work();if(failed)return;guard();
+     done.add(key);active.delete(key);state.completed=done.size;state.percent=Math.floor(done.size*100/state.total);
+     state.history.push({key,completed:state.completed,percent:state.percent});
+     const on=active.entries().next().value;if(on)show(...on);else paint();
+    }catch(error){failed=true;show(key,label);throw error;}
+   }
+  }
+  await Promise.all([worker(),worker()]);
+ }
  function fail(){state.status='failed';}
  async function finish(){guard();if(done.size!==state.total)throw Error('Startup has unfinished steps');state.label='Neighborhood ready!';paint();await yieldProgress(true);guard();state.status='ready';boot.hidden=true;}
- paint();return {state,run,runPair,finish,fail};
+ paint();return {state,run,runPair,runPool,finish,fail};
 }
 async function main(){
  if(NET_JOIN65)return;// a joining friend only watches the host's stream
@@ -5380,7 +5401,14 @@ async function main(){
  faceOccupiedChunks=storage('world occupied chunk indices',MAX_PAGES*4);
  meshDirtyChunks=storage('occupied dirty chunk indices',CHUNK_COUNT*4);meshArgs=storage('dirty chunk dispatch arguments',12,new Uint32Array([0,1,1]),GPUBufferUsage.INDIRECT);
  });
+ if(params.get('startupqueue')==='pool'){
+ const priority=['buddy','boxes','mission5','solve','zombies','world','bullet3'];
+ const weight=name=>{const i=priority.indexOf(name);return i<0?100:i;};
+ const order=[...startupCompute93].sort((a,b)=>weight(a[0])-weight(b[0]));
+ await startup93.runPool(order.map(([name,source,entry])=>['compute:'+name,'Compiling '+name+'...',()=>cp(name,source(),entry)]));
+ }else{
  for(let i=0;i<startupCompute93.length;i+=2){const pair=startupCompute93.slice(i,i+2).map(([name,source,entry])=>['compute:'+name,'Compiling '+name+'...',()=>cp(name,source(),entry)]);await startup93.runPair(pair);}
+ }
  const rm=renderModule25=await startup93.run('shader:render','Checking the voxel renderer...',()=>shader('voxel renderer',renderShader)),pm=await startup93.run('shader:post','Checking the tone mapper...',()=>shader('tone map',postShader)),um=await startup93.run('shader:ui','Checking the interface...',()=>shader('GPU glyphs',uiShader));
  const bootSamples=lowQuality93?1:4;
  shadowPipeline=await startup93.run('render:shadow','Building voxel shadows...',()=>device.createRenderPipelineAsync({label:'voxel shadow pipeline',layout:'auto',vertex:{module:rm,entryPoint:'shadowVS',buffers:worldVertexLayout25},primitive:{topology:'triangle-list',cullMode:'back'},depthStencil:{format:'depth32float',depthWriteEnabled:true,depthCompare:'less',depthBias:1,depthBiasSlopeScale:1.25}}));

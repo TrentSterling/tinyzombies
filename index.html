@@ -3005,17 +3005,23 @@ fn blockedLos7(p:vec3f,h:vec3f)->bool {
   let low=u32(clamp(floor((p.y-h.y)*4.0),0.0,11.0));let high=u32(clamp(floor((p.y+h.y)*4.0),0.0,11.0));let mask=((1u<<(high+1u))-1u)^((1u<<low)-1u);
   let lo=clamp(vec2i(floor((p.xz-h.xz+HALF)*2.0)),vec2i(0),vec2i(DYNAMIC_GRID-1));let hi=clamp(vec2i(floor((p.xz+h.xz+HALF)*2.0)),vec2i(0),vec2i(DYNAMIC_GRID-1));
   let width=hi.x-lo.x+1;let depth=hi.y-lo.y+1;
-  if(width>0&&depth>0){for(var j=0;j<width*depth;j++){
-   let x=lo.x+j%width;let z=lo.y+j/width;
-   if((O[DYNAMIC_OFFSET+u32(x+DYNAMIC_GRID*z)]&mask)!=0u){return true;}
-  }}
+  if(width>0&&depth>0){
+   var x=lo.x;var z=lo.y;
+   for(var j=0;j<width*depth;j++){
+    if((O[DYNAMIC_OFFSET+u32(x+DYNAMIC_GRID*z)]&mask)!=0u){return true;}
+    x++;if(x>hi.x){x=lo.x;z++;}
+   }
+  }
  }
  let lo=max(vec3i(0),vec3i(floor((p-h+vec3f(HALF,0,HALF))*4.0)));let hi=min(vec3i(WG-1,11,WG-1),vec3i(floor((p+h+vec3f(HALF,0,HALF))*4.0)));
  let width=hi.x-lo.x+1;let height=hi.y-lo.y+1;let depth=hi.z-lo.z+1;
- if(width>0&&height>0&&depth>0){let plane=width*depth;for(var j=0;j<plane*height;j++){
-  let x=lo.x+j%width;let z=lo.z+(j/width)%depth;let y=lo.y+j/plane;
-  if(occAt(vec3i(x,y,z))>0u){return true;}
- }}
+ if(width>0&&height>0&&depth>0){
+  var x=lo.x;var y=lo.y;var z=lo.z;
+  for(var j=0;j<width*depth*height;j++){
+   if(occAt(vec3i(x,y,z))>0u){return true;}
+   x++;if(x>hi.x){x=lo.x;z++;if(z>hi.z){z=lo.z;y++;}}
+  }
+ }
  return false;
 }
 fn clearSegment7(a:vec3f,b:vec3f,pad:f32)->bool {

@@ -21,6 +21,13 @@ function verify(p,h,seed){
     for(let y=lo[1];y<=hi[1];y++)for(let z=lo[2];z<=hi[2];z++)for(let x=lo[0];x<=hi[0];x++){
      if(query(kind,x,y,z,mask))return true;
     }
+   }else if(mode==='carry'){
+    const width=hi[0]-lo[0]+1,height=hi[1]-lo[1]+1,depth=hi[2]-lo[2]+1;
+    let [x,y,z]=lo;
+    if(width>0&&height>0&&depth>0)for(let j=0;j<width*depth*height;j++){
+     if(query(kind,x,y,z,mask))return true;
+     if(++x>hi[0]){x=lo[0];if(++z>hi[2]){z=lo[2];++y;}}
+    }
    }else{
     const width=hi[0]-lo[0]+1,height=hi[1]-lo[1]+1,depth=hi[2]-lo[2]+1;
     if(width>0&&height>0&&depth>0)for(let j=0;j<width*depth*height;j++){
@@ -40,7 +47,8 @@ function verify(p,h,seed){
   const voxel=(v,i)=>Math.floor(mult(add(v,i===1?0:HAL),4));
   return {blocked:scan('static',min.map((v,i)=>Math.max(0,voxel(v,i))),mx.map((v,i)=>Math.min(i===1?11:WG-1,voxel(v,i))),4095),seen};
  };
- assert.deepEqual(result('linear'),result('stock'),JSON.stringify({p,h,seed}));
+ const stock=result('stock');
+ for(const mode of ['linear','carry'])assert.deepEqual(result(mode),stock,JSON.stringify({mode,p,h,seed}));
 }
 let checked=0;
 const above=[-0.00002,-0.0000002,0,0.0000002,0.00002], pads=[.01,.02,.025,.03,.035,.05,.25];

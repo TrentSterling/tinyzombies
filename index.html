@@ -3132,7 +3132,7 @@ fn moveBuddy7(a0:Buddy7,goal:vec2f,speed:f32,stop:f32)->Buddy7 {
  if(S.player7.x>0.0||S.flags12.w>0.0){S.squad7.y=-1.0;}if(S.squad7.y>=0.0){let patient=S.team7[u32(S.squad7.y)];if(patient.p.w>0.0||distance(patient.p.xz,S.pos.xz)>155.0/64.0){S.squad7.y=-1.0;}}
  if(S.squad7.y>=0.0){manual=i32(S.squad7.y);}
  var healthy=0u;
- for(var id=0u;id<3u;id++){
+ for(var id=0u;id<${params.get("buddyloop")==="runtime"?"min(3u,arrayLength(&C)>>5u)":"3u"};id++){
   var a=S.team7[id];let start65=a.p.xz;if(S.journey7.x<.5&&a.vital.z<.5){continue;}a.aim.w=0.0;a.look.z=max(0.0,a.look.z-dt);a.look.w=max(0.0,a.look.w-dt*9.0);a.memory.z=max(0.0,a.memory.z-dt);a.vital.y=max(0.0,a.vital.y-dt);a.ai.w-=dt;a.pathInfo.z-=dt;a.movement.z=0.0;
   var mag=S.botMag13[id];var reserve=S.botReserve13[id];var life=S.botLife13[id];var weapon=u32(mag.w);
   a.pack.x=mag[weapon];a.pack.y=gunStats14(weapon,S.upgrades14[id+1u]).x;
@@ -5388,7 +5388,7 @@ async function main(){
  await startup93.run('canvas','Preparing the game screen...',()=>{context=canvas.getContext('webgpu');initHud2d30();if(!context)throw new Error('Could not create GPUCanvasContext.');context.configure({device,format,alphaMode:'opaque'});});
  await startup93.run('buffers','Allocating game buffers and uploading the font...',()=>{
  U=buf('uniforms',400,GPUBufferUsage.UNIFORM|GPUBufferUsage.COPY_DST);
- C=storage('counters',512);S=storage('GPU player and weapons',STATE_FLOATS107*4);
+ C=storage('counters',512);if(params.get('buddyloop')==='runtime'&&C.size<384)throw new Error('Runtime Buddy loop requires at least 96 counters');S=storage('GPU player and weapons',STATE_FLOATS107*4);
  zA=storage('zombies A',MAX_Z*ZOMBIE_BYTES13);zB=storage('zombies B',MAX_Z*ZOMBIE_BYTES13);
  pA=storage('particles A',MAX_P*64);pB=storage('particles B',MAX_P*64);
  // reset() uploads the seeded world before the first simulation dispatch.

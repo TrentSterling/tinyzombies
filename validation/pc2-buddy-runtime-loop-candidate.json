@@ -1,0 +1,997 @@
+{
+  "label": "linear",
+  "variant": "linear",
+  "sha": "354335733b24f15497174ed372c340814fa155910b0a072a064ee440985747fa",
+  "combat": {
+    "rows": {
+      "dense-open": {
+        "stateSha": "0e57addb9971324fbfa5356ae19c894ce7023946a17bba867485ea9192c66be2",
+        "counterSha": "0b5702858164c1d1fb75125f615b3aa88d380fba3cbd2bacb99a94f18fbdb5fd",
+        "plans": 3,
+        "goapExpanded": 6,
+        "goals": [
+          [
+            8,
+            9,
+            -1,
+            0.3199999928474426
+          ],
+          [
+            8,
+            9,
+            -1,
+            0.3199999928474426
+          ],
+          [
+            8,
+            9,
+            -1,
+            0.3199999928474426
+          ]
+        ],
+        "medianMs": 17.183296,
+        "p95Ms": 17.225312,
+        "values": [
+          17.191968,
+          17.190816,
+          17.066176,
+          17.06336,
+          17.225312,
+          17.221216,
+          17.060512,
+          17.185376,
+          17.184128,
+          17.062944,
+          17.144576,
+          17.182752,
+          17.18384,
+          17.18512,
+          17.46192,
+          17.07216,
+          17.145568,
+          17.060544,
+          17.1808,
+          17.21584
+        ]
+      },
+      "dense-revive": {
+        "stateSha": "baedbb566f7cb94254f79c9b3eedfbb09cb242126adfd40fe15fe7c8fe3a28ff",
+        "counterSha": "9d216fa281eaf16c418872242d8be2ca280d9d39b55a731b85491ad2307c9740",
+        "plans": 3,
+        "goapExpanded": 7,
+        "goals": [
+          [
+            2,
+            3,
+            -1,
+            0.3199999928474426
+          ],
+          [
+            1,
+            9,
+            -1,
+            0.3199999928474426
+          ],
+          [
+            1,
+            9,
+            -1,
+            0.3199999928474426
+          ]
+        ],
+        "medianMs": 17.459904,
+        "p95Ms": 17.600032,
+        "values": [
+          17.456416,
+          17.457248,
+          17.563712,
+          17.600032,
+          17.526528,
+          17.444512,
+          17.46048,
+          17.599104,
+          17.740928,
+          17.5672,
+          17.443008,
+          17.454432,
+          17.459424,
+          17.531936,
+          17.45632,
+          17.44352,
+          17.534528,
+          17.460384,
+          17.444832,
+          17.456672
+        ]
+      },
+      "dense-heal": {
+        "stateSha": "45ecb47ebf7c0334270681f585973938a294bc556ac635fca51005992c31a604",
+        "counterSha": "9de0a70e60bbdbc8a367f60b3291da2bfcb61351e9f8260b17ed7f85197a576f",
+        "plans": 3,
+        "goapExpanded": 7,
+        "goals": [
+          [
+            3,
+            3,
+            -1,
+            0.3199999928474426
+          ],
+          [
+            8,
+            9,
+            -1,
+            0.3199999928474426
+          ],
+          [
+            8,
+            9,
+            -1,
+            0.3199999928474426
+          ]
+        ],
+        "medianMs": 17.400512,
+        "p95Ms": 17.71264,
+        "values": [
+          17.435872,
+          17.332096,
+          17.71264,
+          17.322688,
+          17.401632,
+          17.399552,
+          17.326976,
+          17.312128,
+          17.401472,
+          17.330656,
+          17.437408,
+          17.314112,
+          17.432832,
+          17.435648,
+          17.327136,
+          17.466752,
+          17.435552,
+          17.328192,
+          17.31504,
+          17.714272
+        ]
+      }
+    },
+    "errors": [],
+    "zCount": 640,
+    "sampleN": 20,
+    "inputStateSha": "7f20e8bfdefd5239820a29357587314e7007f70c7d29046b1690687b32c56bf3",
+    "inputUniformSha": "d656ed9d51ab21382fac5ff69694779e273771ad93d184b282bbeb5e6607ce66"
+  },
+  "medical": {
+    "seed": 73129,
+    "stage": 6,
+    "door": {
+      "slot": 86,
+      "x": -60.25,
+      "z": 52,
+      "word": 113735
+    },
+    "scenarios": {
+      "healClosed": {
+        "baseline": {
+          "ticks": 0,
+          "hp": 26,
+          "down": 0,
+          "pos": [
+            -60.779998779296875,
+            52
+          ],
+          "mission": [
+            0,
+            -1
+          ],
+          "kit": 1,
+          "botHP": 100,
+          "bot": [
+            -59.720001220703125,
+            52
+          ],
+          "goal": 3,
+          "action": 5,
+          "progress": 0,
+          "revives": 0,
+          "heals": 0,
+          "toggles": 0,
+          "mask": 255,
+          "closed": 1,
+          "doorY": 1
+        },
+        "blockedStart": {
+          "ticks": 1,
+          "hp": 26,
+          "down": 0,
+          "pos": [
+            -60.779998779296875,
+            52
+          ],
+          "mission": [
+            8,
+            86
+          ],
+          "kit": 1,
+          "botHP": 100,
+          "bot": [
+            -59.720001220703125,
+            52
+          ],
+          "goal": 3,
+          "action": 5,
+          "progress": 0,
+          "revives": 0,
+          "heals": 0,
+          "toggles": 0,
+          "mask": 255,
+          "closed": 1,
+          "doorY": 1
+        },
+        "blockedEnd": {
+          "ticks": 90,
+          "hp": 26,
+          "down": 0,
+          "pos": [
+            -60.779998779296875,
+            52
+          ],
+          "mission": [
+            8,
+            86
+          ],
+          "kit": 1,
+          "botHP": 100,
+          "bot": [
+            -59.720001220703125,
+            52
+          ],
+          "goal": 3,
+          "action": 5,
+          "progress": 0,
+          "revives": 0,
+          "heals": 0,
+          "toggles": 0,
+          "mask": 255,
+          "closed": 1,
+          "doorY": 1
+        }
+      },
+      "reviveClosed": {
+        "baseline": {
+          "ticks": 0,
+          "hp": 0,
+          "down": 40,
+          "pos": [
+            -60.779998779296875,
+            52
+          ],
+          "mission": [
+            0,
+            -1
+          ],
+          "kit": 1,
+          "botHP": 100,
+          "bot": [
+            -59.720001220703125,
+            52
+          ],
+          "goal": 2,
+          "action": 4,
+          "progress": 0,
+          "revives": 0,
+          "heals": 0,
+          "toggles": 0,
+          "mask": 255,
+          "closed": 1,
+          "doorY": 1
+        },
+        "blockedStart": {
+          "ticks": 1,
+          "hp": 0,
+          "down": 39.96666717529297,
+          "pos": [
+            -60.779998779296875,
+            52
+          ],
+          "mission": [
+            8,
+            86
+          ],
+          "kit": 1,
+          "botHP": 100,
+          "bot": [
+            -59.720001220703125,
+            52
+          ],
+          "goal": 2,
+          "action": 4,
+          "progress": 0,
+          "revives": 0,
+          "heals": 0,
+          "toggles": 0,
+          "mask": 255,
+          "closed": 1,
+          "doorY": 1
+        },
+        "blockedEnd": {
+          "ticks": 90,
+          "hp": 0,
+          "down": 37.00004577636719,
+          "pos": [
+            -60.779998779296875,
+            52
+          ],
+          "mission": [
+            8,
+            86
+          ],
+          "kit": 1,
+          "botHP": 100,
+          "bot": [
+            -59.720001220703125,
+            52
+          ],
+          "goal": 2,
+          "action": 4,
+          "progress": 0,
+          "revives": 0,
+          "heals": 0,
+          "toggles": 0,
+          "mask": 255,
+          "closed": 1,
+          "doorY": 1
+        }
+      },
+      "healOpen": {
+        "baseline": {
+          "ticks": 0,
+          "hp": 26,
+          "down": 0,
+          "pos": [
+            -60.779998779296875,
+            52
+          ],
+          "mission": [
+            0,
+            -1
+          ],
+          "kit": 1,
+          "botHP": 100,
+          "bot": [
+            -59.720001220703125,
+            52
+          ],
+          "goal": 3,
+          "action": 5,
+          "progress": 0,
+          "revives": 0,
+          "heals": 0,
+          "toggles": 0,
+          "mask": 255,
+          "closed": 1,
+          "doorY": 1
+        },
+        "toggle": {
+          "ticks": 1,
+          "hp": 26,
+          "down": 0,
+          "pos": [
+            -60.779998779296875,
+            52
+          ],
+          "mission": [
+            8,
+            86
+          ],
+          "kit": 1,
+          "botHP": 100,
+          "bot": [
+            -59.720001220703125,
+            52
+          ],
+          "goal": 3,
+          "action": 5,
+          "progress": 0,
+          "revives": 0,
+          "heals": 0,
+          "toggles": 1,
+          "mask": 3584,
+          "closed": 0,
+          "doorY": 3.4000000953674316
+        },
+        "next": {
+          "ticks": 2,
+          "hp": 26,
+          "down": 0,
+          "pos": [
+            -60.779998779296875,
+            52
+          ],
+          "mission": [
+            8,
+            86
+          ],
+          "kit": 1,
+          "botHP": 100,
+          "bot": [
+            -59.720001220703125,
+            52
+          ],
+          "goal": 3,
+          "action": 5,
+          "progress": 0.03333333507180214,
+          "revives": 0,
+          "heals": 0,
+          "toggles": 1,
+          "mask": 3584,
+          "closed": 0,
+          "doorY": 3.4000000953674316
+        },
+        "done": {
+          "ticks": 50,
+          "hp": 100,
+          "down": 0,
+          "pos": [
+            -60.779998779296875,
+            52
+          ],
+          "mission": [
+            8,
+            86
+          ],
+          "kit": 0,
+          "botHP": 100,
+          "bot": [
+            -59.720001220703125,
+            52
+          ],
+          "goal": 3,
+          "action": 5,
+          "progress": 0,
+          "revives": 0,
+          "heals": 1,
+          "toggles": 1,
+          "mask": 3584,
+          "closed": 0,
+          "doorY": 3.4000000953674316
+        },
+        "settled": {
+          "ticks": 62,
+          "hp": 100,
+          "down": 0,
+          "pos": [
+            -60.779998779296875,
+            52
+          ],
+          "mission": [
+            8,
+            86
+          ],
+          "kit": 0,
+          "botHP": 100,
+          "bot": [
+            -59.973445892333984,
+            52.65802764892578
+          ],
+          "goal": 0,
+          "action": 11,
+          "progress": 0,
+          "revives": 0,
+          "heals": 1,
+          "toggles": 1,
+          "mask": 3584,
+          "closed": 0,
+          "doorY": 3.4000000953674316
+        }
+      },
+      "reviveOpen": {
+        "baseline": {
+          "ticks": 0,
+          "hp": 100,
+          "down": 0,
+          "pos": [
+            -60.779998779296875,
+            52
+          ],
+          "mission": [
+            0,
+            -1
+          ],
+          "kit": 1,
+          "botHP": 100,
+          "bot": [
+            -59.720001220703125,
+            52
+          ],
+          "goal": 0,
+          "action": 0,
+          "progress": 0,
+          "revives": 0,
+          "heals": 0,
+          "toggles": 0,
+          "mask": 255,
+          "closed": 1,
+          "doorY": 1
+        },
+        "toggle": {
+          "ticks": 1,
+          "hp": 100,
+          "down": 0,
+          "pos": [
+            -60.779998779296875,
+            52
+          ],
+          "mission": [
+            8,
+            86
+          ],
+          "kit": 1,
+          "botHP": 100,
+          "bot": [
+            -59.70458221435547,
+            52.105125427246094
+          ],
+          "goal": 0,
+          "action": 11,
+          "progress": 0,
+          "revives": 0,
+          "heals": 0,
+          "toggles": 1,
+          "mask": 3584,
+          "closed": 0,
+          "doorY": 3.4000000953674316
+        },
+        "next": {
+          "ticks": 2,
+          "hp": 0,
+          "down": 39.96666717529297,
+          "pos": [
+            -60.779998779296875,
+            52
+          ],
+          "mission": [
+            8,
+            86
+          ],
+          "kit": 1,
+          "botHP": 100,
+          "bot": [
+            -59.68916320800781,
+            52.21025085449219
+          ],
+          "goal": 0,
+          "action": 11,
+          "progress": 0,
+          "revives": 0,
+          "heals": 0,
+          "toggles": 1,
+          "mask": 3584,
+          "closed": 0,
+          "doorY": 3.4000000953674316
+        },
+        "done": {
+          "ticks": 86,
+          "hp": 60,
+          "down": 0,
+          "pos": [
+            -60.779998779296875,
+            52
+          ],
+          "mission": [
+            8,
+            86
+          ],
+          "kit": 1,
+          "botHP": 100,
+          "bot": [
+            -59.898807525634766,
+            52.506370544433594
+          ],
+          "goal": 2,
+          "action": 4,
+          "progress": 0,
+          "revives": 1,
+          "heals": 0,
+          "toggles": 1,
+          "mask": 3584,
+          "closed": 0,
+          "doorY": 3.4000000953674316
+        },
+        "settled": {
+          "ticks": 98,
+          "hp": 60,
+          "down": 0,
+          "pos": [
+            -60.779998779296875,
+            52
+          ],
+          "mission": [
+            8,
+            86
+          ],
+          "kit": 1,
+          "botHP": 100,
+          "bot": [
+            -59.898807525634766,
+            52.506370544433594
+          ],
+          "goal": 3,
+          "action": 5,
+          "progress": 0.2666666805744171,
+          "revives": 1,
+          "heals": 0,
+          "toggles": 1,
+          "mask": 3584,
+          "closed": 0,
+          "doorY": 3.4000000953674316
+        }
+      }
+    },
+    "gates": {
+      "closedHeal": true,
+      "closedRevive": true,
+      "realToggle": true,
+      "nextTickOnly": true,
+      "completedHeal": true,
+      "completedRevive": true
+    },
+    "errors": []
+  },
+  "query": "?seed=73129&diagnostics=1&buddyloop=runtime",
+  "chrome": "Chrome/158.0.8127.108",
+  "titleMs": 140717,
+  "titleInPageMs": 140713.20000001788,
+  "report": {
+    "completed": 61,
+    "total": 61,
+    "history": [
+      {
+        "key": "world",
+        "completed": 1,
+        "percent": 1
+      },
+      {
+        "key": "adapter",
+        "completed": 2,
+        "percent": 3
+      },
+      {
+        "key": "device",
+        "completed": 3,
+        "percent": 4
+      },
+      {
+        "key": "canvas",
+        "completed": 4,
+        "percent": 6
+      },
+      {
+        "key": "buffers",
+        "completed": 5,
+        "percent": 8
+      },
+      {
+        "key": "compute:melee8",
+        "completed": 6,
+        "percent": 9
+      },
+      {
+        "key": "compute:fracture8",
+        "completed": 7,
+        "percent": 11
+      },
+      {
+        "key": "compute:wreckBoxes8",
+        "completed": 8,
+        "percent": 13
+      },
+      {
+        "key": "compute:aim3",
+        "completed": 9,
+        "percent": 14
+      },
+      {
+        "key": "compute:boxes",
+        "completed": 10,
+        "percent": 16
+      },
+      {
+        "key": "compute:buddy",
+        "completed": 11,
+        "percent": 18
+      },
+      {
+        "key": "compute:doors7",
+        "completed": 12,
+        "percent": 19
+      },
+      {
+        "key": "compute:squadNav7",
+        "completed": 13,
+        "percent": 21
+      },
+      {
+        "key": "compute:dynamic",
+        "completed": 14,
+        "percent": 22
+      },
+      {
+        "key": "compute:crowd",
+        "completed": 15,
+        "percent": 24
+      },
+      {
+        "key": "compute:lightTiles",
+        "completed": 16,
+        "percent": 26
+      },
+      {
+        "key": "compute:lights",
+        "completed": 17,
+        "percent": 27
+      },
+      {
+        "key": "compute:navRelax",
+        "completed": 18,
+        "percent": 29
+      },
+      {
+        "key": "compute:navInit",
+        "completed": 19,
+        "percent": 31
+      },
+      {
+        "key": "compute:navPublish",
+        "completed": 20,
+        "percent": 32
+      },
+      {
+        "key": "compute:navCheck",
+        "completed": 21,
+        "percent": 34
+      },
+      {
+        "key": "compute:crush30",
+        "completed": 22,
+        "percent": 36
+      },
+      {
+        "key": "compute:civilians30",
+        "completed": 23,
+        "percent": 37
+      },
+      {
+        "key": "compute:groupClear",
+        "completed": 24,
+        "percent": 39
+      },
+      {
+        "key": "compute:support",
+        "completed": 25,
+        "percent": 40
+      },
+      {
+        "key": "compute:collapse",
+        "completed": 26,
+        "percent": 42
+      },
+      {
+        "key": "compute:props",
+        "completed": 27,
+        "percent": 44
+      },
+      {
+        "key": "compute:meshReset",
+        "completed": 28,
+        "percent": 45
+      },
+      {
+        "key": "compute:drip",
+        "completed": 29,
+        "percent": 47
+      },
+      {
+        "key": "compute:mesh",
+        "completed": 30,
+        "percent": 49
+      },
+      {
+        "key": "compute:faces",
+        "completed": 31,
+        "percent": 50
+      },
+      {
+        "key": "compute:faceFinalize",
+        "completed": 32,
+        "percent": 52
+      },
+      {
+        "key": "compute:fx6",
+        "completed": 33,
+        "percent": 54
+      },
+      {
+        "key": "compute:begin",
+        "completed": 34,
+        "percent": 55
+      },
+      {
+        "key": "compute:mission5",
+        "completed": 35,
+        "percent": 57
+      },
+      {
+        "key": "compute:gridZ",
+        "completed": 36,
+        "percent": 59
+      },
+      {
+        "key": "compute:init",
+        "completed": 37,
+        "percent": 60
+      },
+      {
+        "key": "compute:world",
+        "completed": 38,
+        "percent": 62
+      },
+      {
+        "key": "compute:zombies",
+        "completed": 39,
+        "percent": 63
+      },
+      {
+        "key": "compute:prepare",
+        "completed": 40,
+        "percent": 65
+      },
+      {
+        "key": "compute:spawn",
+        "completed": 41,
+        "percent": 67
+      },
+      {
+        "key": "compute:gridP",
+        "completed": 42,
+        "percent": 68
+      },
+      {
+        "key": "compute:integrate",
+        "completed": 43,
+        "percent": 70
+      },
+      {
+        "key": "compute:solve",
+        "completed": 44,
+        "percent": 72
+      },
+      {
+        "key": "compute:bullet3",
+        "completed": 45,
+        "percent": 73
+      },
+      {
+        "key": "compute:finalize",
+        "completed": 46,
+        "percent": 75
+      },
+      {
+        "key": "shader:render",
+        "completed": 47,
+        "percent": 77
+      },
+      {
+        "key": "shader:post",
+        "completed": 48,
+        "percent": 78
+      },
+      {
+        "key": "shader:ui",
+        "completed": 49,
+        "percent": 80
+      },
+      {
+        "key": "render:shadow",
+        "completed": 50,
+        "percent": 81
+      },
+      {
+        "key": "render:voxel",
+        "completed": 51,
+        "percent": 83
+      },
+      {
+        "key": "render:faces",
+        "completed": 52,
+        "percent": 85
+      },
+      {
+        "key": "render:face-shadow",
+        "completed": 53,
+        "percent": 86
+      },
+      {
+        "key": "render:post",
+        "completed": 54,
+        "percent": 88
+      },
+      {
+        "key": "render:ui",
+        "completed": 55,
+        "percent": 90
+      },
+      {
+        "key": "render-resources",
+        "completed": 56,
+        "percent": 91
+      },
+      {
+        "key": "bindings",
+        "completed": 57,
+        "percent": 93
+      },
+      {
+        "key": "reset",
+        "completed": 58,
+        "percent": 95
+      },
+      {
+        "key": "input",
+        "completed": 59,
+        "percent": 96
+      },
+      {
+        "key": "gpu-ready",
+        "completed": 60,
+        "percent": 98
+      },
+      {
+        "key": "first-frame",
+        "completed": 61,
+        "percent": 100
+      }
+    ],
+    "adapter": {
+      "vendor": "nvidia",
+      "architecture": "blackwell",
+      "device": "",
+      "description": ""
+    },
+    "errors": [],
+    "readyState": "ready",
+    "buddyTrace": [
+      {
+        "stage": "createShaderModule-call",
+        "ms": 1379.5,
+        "chars": 84857
+      },
+      {
+        "stage": "createShaderModule-return",
+        "ms": 1379.7000000178814
+      },
+      {
+        "stage": "getCompilationInfo-call",
+        "ms": 1379.7000000178814
+      },
+      {
+        "stage": "getCompilationInfo-resolve",
+        "ms": 1420.800000011921,
+        "messages": 0
+      },
+      {
+        "stage": "createComputePipelineAsync-call",
+        "ms": 1420.800000011921,
+        "entry": "update"
+      },
+      {
+        "stage": "createComputePipelineAsync-return",
+        "ms": 1420.800000011921
+      },
+      {
+        "stage": "createComputePipelineAsync-resolve",
+        "ms": 130792.30000001192
+      }
+    ]
+  }
+}

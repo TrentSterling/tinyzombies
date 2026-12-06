@@ -5,13 +5,14 @@ import {spawn,execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {doorMedical} from './buddy-door-medical-fixture-pc2.mjs';
 import {buddyCombat} from './buddy-combat-fixture-pc2.mjs';
+import {buddySerialBoundaries} from './buddy-serial-boundaries-fixture-pc2.mjs';
 const repo=process.argv[2],out=process.argv[3];
 const chrome='C:/Program Files/Google/Chrome/Application/chrome.exe';
 const candidate=fs.readFileSync(path.join(repo,'index.html'));
 const baseline=execFileSync('git',['show','eed943b:index.html'],{cwd:repo,maxBuffer:8e6});
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 fs.mkdirSync(out,{recursive:true});
-let pendingNet=0, peakNet=0, sharedCombatInput;
+let pendingNet=0, peakNet=0, sharedCombatInput, sharedBoundaryInput;
 const server=http.createServer((q,r)=>{
  let p=new URL(q.url,'http://127.0.0.1').pathname;
  if(p.endsWith('.html')){r.writeHead(200,{'Content-Type':'text/html','Cache-Control':'no-store'});return r.end(p==='/base.html'?baseline:candidate);}
@@ -102,7 +103,9 @@ async function run(label,variant,playSecs){
  if(combat?.errors?.length)throw Error(JSON.stringify(combat));
  const medical=process.argv.includes('--door-medical')?await evaljs('('+doorMedical.toString()+')()'):null;
  if(medical&&page.issues.length)throw Error('Door/medical browser errors: '+JSON.stringify(page.issues));
- const summary={label,variant,sha,combat,medical,query:new URL(url).search,chrome:version.Browser,titleMs,titleInPageMs:ready.ms,report};
+ const boundaries=process.argv.includes('--boundaries')?await evaljs('('+buddySerialBoundaries.toString()+')('+JSON.stringify(sharedBoundaryInput??null)+')'):null;
+ if(boundaries){sharedBoundaryInput=boundaries.input;delete boundaries.input;if(boundaries.errors.length||page.issues.length)throw Error('Boundary browser errors');}
+ const summary={label,variant,sha,combat,medical,boundaries,query:new URL(url).search,chrome:version.Browser,titleMs,titleInPageMs:ready.ms,report};
  fs.writeFileSync(path.join(out,label+'.json'),JSON.stringify(summary,null,2));console.log(JSON.stringify({label,titleMs,titleInPageMs:ready.ms,combat:combat?.rows,adapter:report.adapter,completed:report.completed,buddyTrace:report.buddyTrace}));
   return summary;
  }finally{
@@ -113,6 +116,7 @@ async function run(label,variant,playSecs){
 try{
  const order=process.argv.includes('reverse')?['base','linear']:['linear','base'];
  const pair=[];for(const variant of process.argv.includes('--stock-only')?['base']:process.argv.includes('--carry-only')?['linear']:order)pair.push(await run(variant,variant,0));
+ if(pair.length===2&&pair[0].boundaries&&JSON.stringify(pair[0].boundaries)!==JSON.stringify(pair[1].boundaries))throw Error('Boundary State, Counter, Props or conditions differ');
  if(pair[0].medical){
   for(const r of pair){
    if(!r.medical.gates||!Object.values(r.medical.gates).every(Boolean)||r.medical.errors.length)throw Error('Door/medical gates failed: '+JSON.stringify(r.medical));

@@ -1,0 +1,512 @@
+{
+  "label": "linear",
+  "variant": "linear",
+  "sha": "0a1f842280303d87821725328ac03cbcdab0f02b659651737d2d01a480be7fd2",
+  "combat": null,
+  "medical": null,
+  "boundaries": {
+    "rows": {
+      "cache": {
+        "s": "1050efeccdcddcf7e9655e3da8a6a3fdaedba0d7d74b81af08d6868c71c20cc2",
+        "c": "fca52349993528c27ab55bb3073b13ecf9515a76b24b06119f3ad202d0beccbd",
+        "p": "d3966f7e4f49d668aa3ce84df505f0e157319a56b14528a36b60178b593c835c",
+        "owner": 1,
+        "until": 105,
+        "seen": 14,
+        "plans": 3,
+        "outcome": 0,
+        "scratchClear": true
+      },
+      "zero-dt": {
+        "s": "457d85ffd26d9392489edf0b78d52f6ff739410fac3ac853cdb7562fafad8e35",
+        "c": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560",
+        "p": "59d1d852189c44759100a12c82a0ba8e6a83a902c1a88dedd1fa651c627d9ace",
+        "owner": 0,
+        "until": 0,
+        "seen": 0,
+        "plans": 0,
+        "outcome": 0,
+        "scratchClear": true
+      },
+      "complete": {
+        "s": "442ab48761052efe71cfbac550abb9fe2e95a2782f5fd8e6ee8079c043a181df",
+        "c": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560",
+        "p": "59d1d852189c44759100a12c82a0ba8e6a83a902c1a88dedd1fa651c627d9ace",
+        "owner": 0,
+        "until": 0,
+        "seen": 0,
+        "plans": 0,
+        "outcome": 1,
+        "scratchClear": true
+      },
+      "chooser": {
+        "s": "0a6932b3c8d432553bac531611d9d9ca9dc03bba7533edf853236b29c22d4c3b",
+        "c": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560",
+        "p": "59d1d852189c44759100a12c82a0ba8e6a83a902c1a88dedd1fa651c627d9ace",
+        "owner": 0,
+        "until": 0,
+        "seen": 0,
+        "plans": 0,
+        "outcome": 0,
+        "scratchClear": true
+      },
+      "lab-down": {
+        "s": "c730eb35452782196bf1a6629b159f8274c2aeedb9c86eb13f4ac31625758c1c",
+        "c": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560",
+        "p": "59d1d852189c44759100a12c82a0ba8e6a83a902c1a88dedd1fa651c627d9ace",
+        "owner": 0,
+        "until": 0,
+        "seen": 0,
+        "plans": 0,
+        "outcome": 2,
+        "scratchClear": true
+      },
+      "active-again": {
+        "s": "1050efeccdcddcf7e9655e3da8a6a3fdaedba0d7d74b81af08d6868c71c20cc2",
+        "c": "fca52349993528c27ab55bb3073b13ecf9515a76b24b06119f3ad202d0beccbd",
+        "p": "d3966f7e4f49d668aa3ce84df505f0e157319a56b14528a36b60178b593c835c",
+        "owner": 1,
+        "until": 105,
+        "seen": 14,
+        "plans": 3,
+        "outcome": 0,
+        "scratchClear": true
+      }
+    },
+    "errors": []
+  },
+  "query": "?seed=73129&diagnostics=1",
+  "chrome": "Chrome/158.0.8127.108",
+  "titleMs": 72402,
+  "titleInPageMs": 72399.5,
+  "report": {
+    "completed": 63,
+    "total": 63,
+    "history": [
+      {
+        "key": "world",
+        "completed": 1,
+        "percent": 1
+      },
+      {
+        "key": "adapter",
+        "completed": 2,
+        "percent": 3
+      },
+      {
+        "key": "device",
+        "completed": 3,
+        "percent": 4
+      },
+      {
+        "key": "canvas",
+        "completed": 4,
+        "percent": 6
+      },
+      {
+        "key": "buffers",
+        "completed": 5,
+        "percent": 7
+      },
+      {
+        "key": "compute:melee8",
+        "completed": 6,
+        "percent": 9
+      },
+      {
+        "key": "compute:fracture8",
+        "completed": 7,
+        "percent": 11
+      },
+      {
+        "key": "compute:wreckBoxes8",
+        "completed": 8,
+        "percent": 12
+      },
+      {
+        "key": "compute:aim3",
+        "completed": 9,
+        "percent": 14
+      },
+      {
+        "key": "compute:buddyBegin",
+        "completed": 10,
+        "percent": 15
+      },
+      {
+        "key": "compute:boxes",
+        "completed": 11,
+        "percent": 17
+      },
+      {
+        "key": "compute:buddyFinish",
+        "completed": 12,
+        "percent": 19
+      },
+      {
+        "key": "compute:buddy",
+        "completed": 13,
+        "percent": 20
+      },
+      {
+        "key": "compute:doors7",
+        "completed": 14,
+        "percent": 22
+      },
+      {
+        "key": "compute:squadNav7",
+        "completed": 15,
+        "percent": 23
+      },
+      {
+        "key": "compute:dynamic",
+        "completed": 16,
+        "percent": 25
+      },
+      {
+        "key": "compute:crowd",
+        "completed": 17,
+        "percent": 26
+      },
+      {
+        "key": "compute:lightTiles",
+        "completed": 18,
+        "percent": 28
+      },
+      {
+        "key": "compute:lights",
+        "completed": 19,
+        "percent": 30
+      },
+      {
+        "key": "compute:navRelax",
+        "completed": 20,
+        "percent": 31
+      },
+      {
+        "key": "compute:navInit",
+        "completed": 21,
+        "percent": 33
+      },
+      {
+        "key": "compute:navPublish",
+        "completed": 22,
+        "percent": 34
+      },
+      {
+        "key": "compute:navCheck",
+        "completed": 23,
+        "percent": 36
+      },
+      {
+        "key": "compute:crush30",
+        "completed": 24,
+        "percent": 38
+      },
+      {
+        "key": "compute:civilians30",
+        "completed": 25,
+        "percent": 39
+      },
+      {
+        "key": "compute:groupClear",
+        "completed": 26,
+        "percent": 41
+      },
+      {
+        "key": "compute:support",
+        "completed": 27,
+        "percent": 42
+      },
+      {
+        "key": "compute:collapse",
+        "completed": 28,
+        "percent": 44
+      },
+      {
+        "key": "compute:props",
+        "completed": 29,
+        "percent": 46
+      },
+      {
+        "key": "compute:meshReset",
+        "completed": 30,
+        "percent": 47
+      },
+      {
+        "key": "compute:drip",
+        "completed": 31,
+        "percent": 49
+      },
+      {
+        "key": "compute:mesh",
+        "completed": 32,
+        "percent": 50
+      },
+      {
+        "key": "compute:faces",
+        "completed": 33,
+        "percent": 52
+      },
+      {
+        "key": "compute:faceFinalize",
+        "completed": 34,
+        "percent": 53
+      },
+      {
+        "key": "compute:fx6",
+        "completed": 35,
+        "percent": 55
+      },
+      {
+        "key": "compute:begin",
+        "completed": 36,
+        "percent": 57
+      },
+      {
+        "key": "compute:mission5",
+        "completed": 37,
+        "percent": 58
+      },
+      {
+        "key": "compute:gridZ",
+        "completed": 38,
+        "percent": 60
+      },
+      {
+        "key": "compute:init",
+        "completed": 39,
+        "percent": 61
+      },
+      {
+        "key": "compute:world",
+        "completed": 40,
+        "percent": 63
+      },
+      {
+        "key": "compute:zombies",
+        "completed": 41,
+        "percent": 65
+      },
+      {
+        "key": "compute:prepare",
+        "completed": 42,
+        "percent": 66
+      },
+      {
+        "key": "compute:spawn",
+        "completed": 43,
+        "percent": 68
+      },
+      {
+        "key": "compute:gridP",
+        "completed": 44,
+        "percent": 69
+      },
+      {
+        "key": "compute:integrate",
+        "completed": 45,
+        "percent": 71
+      },
+      {
+        "key": "compute:solve",
+        "completed": 46,
+        "percent": 73
+      },
+      {
+        "key": "compute:bullet3",
+        "completed": 47,
+        "percent": 74
+      },
+      {
+        "key": "compute:finalize",
+        "completed": 48,
+        "percent": 76
+      },
+      {
+        "key": "shader:render",
+        "completed": 49,
+        "percent": 77
+      },
+      {
+        "key": "shader:post",
+        "completed": 50,
+        "percent": 79
+      },
+      {
+        "key": "shader:ui",
+        "completed": 51,
+        "percent": 80
+      },
+      {
+        "key": "render:shadow",
+        "completed": 52,
+        "percent": 82
+      },
+      {
+        "key": "render:voxel",
+        "completed": 53,
+        "percent": 84
+      },
+      {
+        "key": "render:faces",
+        "completed": 54,
+        "percent": 85
+      },
+      {
+        "key": "render:face-shadow",
+        "completed": 55,
+        "percent": 87
+      },
+      {
+        "key": "render:post",
+        "completed": 56,
+        "percent": 88
+      },
+      {
+        "key": "render:ui",
+        "completed": 57,
+        "percent": 90
+      },
+      {
+        "key": "render-resources",
+        "completed": 58,
+        "percent": 92
+      },
+      {
+        "key": "bindings",
+        "completed": 59,
+        "percent": 93
+      },
+      {
+        "key": "reset",
+        "completed": 60,
+        "percent": 95
+      },
+      {
+        "key": "input",
+        "completed": 61,
+        "percent": 96
+      },
+      {
+        "key": "gpu-ready",
+        "completed": 62,
+        "percent": 98
+      },
+      {
+        "key": "first-frame",
+        "completed": 63,
+        "percent": 100
+      }
+    ],
+    "adapter": {
+      "vendor": "nvidia",
+      "architecture": "blackwell",
+      "device": "",
+      "description": ""
+    },
+    "errors": [],
+    "readyState": "ready",
+    "buddyTrace": [
+      {
+        "stage": "createShaderModule-call",
+        "ms": 1445.5999999940395,
+        "chars": 85562
+      },
+      {
+        "stage": "createShaderModule-return",
+        "ms": 1445.7000000178814
+      },
+      {
+        "stage": "getCompilationInfo-call",
+        "ms": 1445.7000000178814
+      },
+      {
+        "stage": "getCompilationInfo-resolve",
+        "ms": 1484.800000011921,
+        "messages": 0
+      },
+      {
+        "stage": "createComputePipelineAsync-call",
+        "ms": 1484.800000011921,
+        "entry": "beginBuddy",
+        "label": "buddyBegin"
+      },
+      {
+        "stage": "createComputePipelineAsync-return",
+        "ms": 1484.800000011921
+      },
+      {
+        "stage": "createComputePipelineAsync-resolve",
+        "ms": 1605.2000000178814,
+        "label": "buddyBegin"
+      },
+      {
+        "stage": "createShaderModule-call",
+        "ms": 3512,
+        "chars": 85562
+      },
+      {
+        "stage": "createShaderModule-return",
+        "ms": 3512.2000000178814
+      },
+      {
+        "stage": "getCompilationInfo-call",
+        "ms": 3512.300000011921
+      },
+      {
+        "stage": "createShaderModule-call",
+        "ms": 3512.300000011921,
+        "chars": 85562
+      },
+      {
+        "stage": "createShaderModule-return",
+        "ms": 3512.5
+      },
+      {
+        "stage": "getCompilationInfo-call",
+        "ms": 3512.5
+      },
+      {
+        "stage": "getCompilationInfo-resolve",
+        "ms": 3514.7000000178814,
+        "messages": 0
+      },
+      {
+        "stage": "createComputePipelineAsync-call",
+        "ms": 3514.7000000178814,
+        "entry": "stepBuddy",
+        "label": "buddy"
+      },
+      {
+        "stage": "createComputePipelineAsync-return",
+        "ms": 3514.7000000178814
+      },
+      {
+        "stage": "getCompilationInfo-resolve",
+        "ms": 3515.0999999940395,
+        "messages": 0
+      },
+      {
+        "stage": "createComputePipelineAsync-call",
+        "ms": 3515.0999999940395,
+        "entry": "finishBuddy",
+        "label": "buddyFinish"
+      },
+      {
+        "stage": "createComputePipelineAsync-return",
+        "ms": 3515.0999999940395
+      },
+      {
+        "stage": "createComputePipelineAsync-resolve",
+        "ms": 3600.0999999940395,
+        "label": "buddyFinish"
+      },
+      {
+        "stage": "createComputePipelineAsync-resolve",
+        "ms": 61892.90000000596,
+        "label": "buddy"
+      }
+    ]
+  }
+}

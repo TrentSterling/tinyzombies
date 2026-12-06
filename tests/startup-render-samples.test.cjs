@@ -21,7 +21,7 @@ async function boot(search,adaptive=false){
    steps.push(key);
    if(key==='adapter'||key==='device'||key.startsWith('render:')||key==='render-resources'||key==='low-quality')return work();
    return proxy;
-  }});
+  },async runPair(items){await Promise.all(items.map(args=>this.run(...args)));}});
   bg=(p,entries)=>{bindLog.push([p?.vertex?.entryPoint,p?.multisample?.count??1,entries.length]);return p;};
   try{await main();throw Error('startup unexpectedly continued');}catch(e){if(e!==stop)throw e;}
   const geometry=()=>[renderSamples25,

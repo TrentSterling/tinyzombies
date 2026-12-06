@@ -3114,7 +3114,8 @@ fn moveBuddy7(a0:Buddy7,goal:vec2f,speed:f32,stop:f32)->Buddy7 {
  if(!blocked(vec3f(p.x+m.x,.36,p.z),vec3f(.24,.29,.24))){p.x+=m.x;}if(!blocked(vec3f(p.x,.36,p.z+m.y),vec3f(.24,.29,.24))){p.z+=m.y;}
  let traveled=distance(p.xz,a.p.xz);a.nav.w=select(max(0.0,a.nav.w-u.clock.x),a.nav.w+u.clock.x,traveled<u.clock.x*.25);a.movement=vec4f((p.xz-a.p.xz)/max(.0001,u.clock.x),0,0);a.p=vec4f(p,a.p.w);return a;
 }
-@compute @workgroup_size(1) fn update(){
+@compute @workgroup_size(1) fn beginBuddy(){
+ for(var k=121u;k<128u;k++){atomicStore(&C[k],0u);}
  let dt=u.clock.x;S.buddyShot.w=0.0;for(var k=0u;k<2u;k++){S.extraBullets7[k].origin.w=0.0;S.extraBullets7[k].tag.z+=dt;S.extraCrit7[k].tag.z+=dt;}
  if(dt<=0.0||S.goal.w>0.0||S.chooser.x>.5){return;}if(u.run.y>.5){if(S.player7.x>0.0){S.goal.w=2.0;}return;}S.radio7.y=max(0.0,S.radio7.y-dt);if(S.player7.x==0.0){S.player7.z=max(0.0,S.player7.z-dt);}
  // Preserve the old Violet prefix for mission compatibility; the squad has one owner.
@@ -3131,9 +3132,15 @@ fn moveBuddy7(a0:Buddy7,goal:vec2f,speed:f32,stop:f32)->Buddy7 {
  if(u.controlEdges12.x>S.edges12.z){S.edges12.z=u.controlEdges12.x;if(S.squad7.y>=0.0){S.squad7.y=-1.0;}else if(manual>=0&&S.player7.x==0.0&&S.flags12.w==0.0){S.squad7.y=f32(manual);}}
  if(S.player7.x>0.0||S.flags12.w>0.0){S.squad7.y=-1.0;}if(S.squad7.y>=0.0){let patient=S.team7[u32(S.squad7.y)];if(patient.p.w>0.0||distance(patient.p.xz,S.pos.xz)>155.0/64.0){S.squad7.y=-1.0;}}
  if(S.squad7.y>=0.0){manual=i32(S.squad7.y);}
- var healthy=0u;
- for(var id=0u;id<${params.get("buddyloop")==="runtime"?"min(3u,arrayLength(&C)>>5u)":"3u"};id++){
-  var a=S.team7[id];let start65=a.p.xz;if(S.journey7.x<.5&&a.vital.z<.5){continue;}a.aim.w=0.0;a.look.z=max(0.0,a.look.z-dt);a.look.w=max(0.0,a.look.w-dt*9.0);a.memory.z=max(0.0,a.memory.z-dt);a.vital.y=max(0.0,a.vital.y-dt);a.ai.w-=dt;a.pathInfo.z-=dt;a.movement.z=0.0;
+ for(var k=0u;k<4u;k++){atomicStore(&C[121u+k],bitcast<u32>(claims[k]));}
+ atomicStore(&C[125],bitcast<u32>(manual));atomicStore(&C[126],1u);
+}
+@compute @workgroup_size(1) fn stepBuddy(){
+ let phase=atomicLoad(&C[126]);if(phase==0u||phase>3u){return;}
+ atomicStore(&C[126],phase+1u);let id=phase-1u;
+ let dt=u.clock.x;let manual=bitcast<i32>(atomicLoad(&C[125]));
+ var claims:array<i32,4>;for(var k=0u;k<4u;k++){claims[k]=bitcast<i32>(atomicLoad(&C[121u+k]));}
+  var a=S.team7[id];let start65=a.p.xz;if(S.journey7.x<.5&&a.vital.z<.5){return;}a.aim.w=0.0;a.look.z=max(0.0,a.look.z-dt);a.look.w=max(0.0,a.look.w-dt*9.0);a.memory.z=max(0.0,a.memory.z-dt);a.vital.y=max(0.0,a.vital.y-dt);a.ai.w-=dt;a.pathInfo.z-=dt;a.movement.z=0.0;
   var mag=S.botMag13[id];var reserve=S.botReserve13[id];var life=S.botLife13[id];var weapon=u32(mag.w);
   a.pack.x=mag[weapon];a.pack.y=gunStats14(weapon,S.upgrades14[id+1u]).x;
   let sprint=S.botFuel15[id]<.5&&distance(a.p.xz,S.pos.xz)>290.0/64.0&&a.memory.x<0.0&&a.pack.z<=0.0&&S.botStamina13[id]>4.0;
@@ -3143,13 +3150,13 @@ fn moveBuddy7(a0:Buddy7,goal:vec2f,speed:f32,stop:f32)->Buddy7 {
   if(S.aux.w>0.0&&S.botControl13.w==0.0&&a.p.w>0.0&&a.vital.y<=0.0){let d=distance(a.p.xz,S.blast.xy);if(d<S.blast.w*.65){a.p.w=max(0.0,a.p.w-incoming94(20.0)*(1.0-d/S.blast.w));a.vital.y=hurtGrace94();}}
 
   if(a.p.w<=0.0&&life.x>0.0){life.x=max(0.0,life.x-dt);if(life.x==0.0){life.y=1.0;a.vital.z=0.0;}}
-  if(life.y>.5){a.aim.w=0.0;S.team7[id]=a;S.botLife13[id]=life;continue;}
+  if(life.y>.5){a.aim.w=0.0;S.team7[id]=a;S.botLife13[id]=life;return;}
 
   let touches=atomicExchange(&C[64u+id],0u);let slam=atomicExchange(&C[68u+id],0u);
   if(a.p.w<=0.0&&a.vital.y<=0.0&&touches>0u){life.x=max(.0001,life.x-contact94(f32(touches))*.2);a.vital.y=hurtGrace94();}if(a.p.w>0.0&&a.vital.y<=0.0&&(touches>0u||slam>0u)){a.p.w=max(0.0,a.p.w-contact94(f32(touches))-select(0.0,incoming94(30.0),slam>0u));a.vital.y=hurtGrace94();if(a.p.w==0.0){a.vital.x=0.0;a.flags.y=0.0;S.radio7=vec4f(f32(id),3.0,1.0,0);}}
-  if(a.p.w<=0.0&&a.memory.w>0.0){if(u.run.x<=5.0&&u.run.y<.5){S.runStats.w+=1.0;}life.x=40.0;mag.z=gunStats12(2u).x;mag.w=2.0;weapon=2u;a.pack.x=gunStats12(2u).x;a.pack.z=0.0;a.flags.x=0.0;}if(a.p.w>0.0&&life.z>.5){mag.w=0.0;weapon=0u;a.pack.x=mag.x;a.pack.z=0.0;}life.z=select(0.0,1.0,a.p.w<=0.0);if(a.p.w>0.0){healthy++;}if(distance(a.p.xz,S.pos.xz)<28.0){a.vital.z=1.0;}a.pack.z=max(0.0,a.pack.z-dt);if(a.pack.z==0.0&&a.flags.x>.5){let take=min(select(a.pack.y-a.pack.x,1.0,weapon==1u),reserve[weapon]);a.pack.x+=take;reserve[weapon]-=take;a.flags.x=0.0;if(weapon==1u&&a.pack.x<a.pack.y&&reserve[weapon]>0.0){a.pack.z=gunStats14(weapon,S.upgrades14[id+1u]).z;a.flags.x=1.0;}}
+  if(a.p.w<=0.0&&a.memory.w>0.0){if(u.run.x<=5.0&&u.run.y<.5){S.runStats.w+=1.0;}life.x=40.0;mag.z=gunStats12(2u).x;mag.w=2.0;weapon=2u;a.pack.x=gunStats12(2u).x;a.pack.z=0.0;a.flags.x=0.0;}if(a.p.w>0.0&&life.z>.5){mag.w=0.0;weapon=0u;a.pack.x=mag.x;a.pack.z=0.0;}life.z=select(0.0,1.0,a.p.w<=0.0);if(a.p.w>0.0){atomicAdd(&C[127],1u);}if(distance(a.p.xz,S.pos.xz)<28.0){a.vital.z=1.0;}a.pack.z=max(0.0,a.pack.z-dt);if(a.pack.z==0.0&&a.flags.x>.5){let take=min(select(a.pack.y-a.pack.x,1.0,weapon==1u),reserve[weapon]);a.pack.x+=take;reserve[weapon]-=take;a.flags.x=0.0;if(weapon==1u&&a.pack.x<a.pack.y&&reserve[weapon]>0.0){a.pack.z=gunStats14(weapon,S.upgrades14[id+1u]).z;a.flags.x=1.0;}}
   if(S.botFuel15[id]>.5&&weapon!=2u){mag[weapon]=a.pack.x;weapon=2u;mag.w=2.0;a.pack.x=mag.z;a.pack.y=gunStats12(2u).x;a.pack.z=0.0;}
-  if(life.w>0.0&&a.p.w>0.0){a.movement=vec4f(0);a.aim.w=0.0;S.botLife13[id]=life;S.team7[id]=a;continue;}
+  if(life.w>0.0&&a.p.w>0.0){a.movement=vec4f(0);a.aim.w=0.0;S.botLife13[id]=life;S.team7[id]=a;return;}
    if(a.p.w<=0.0){
    a.ai=vec4f(2,0,-1,0);a.movement=vec4f(0);a.flags.y=0.0;
    let manualRevive20=select(i32(id)==manual,S.mission5.y==1.0&&S.mission5.z==f32(id),u.run.x<=5.0);
@@ -3286,7 +3293,11 @@ fn moveBuddy7(a0:Buddy7,goal:vec2f,speed:f32,stop:f32)->Buddy7 {
    let off=q-S.pos.xz;if(length(off)>13.0){let pull=S.pos.xz+safe2(off)*13.0;if(!blocked(vec3f(pull.x,.35,pull.y),hb)){q=pull;}}
    a.p.x=q.x;a.p.z=q.y;a.movement=vec4f(step/max(dt,.0001),length(step)/max(dt,.0001),0);}
   if(a.p.w>0.0){life.x=0.0;}mag[weapon]=a.pack.x;S.botMag13[id]=mag;S.botReserve13[id]=reserve;S.botLife13[id]=life;S.botItems13[id].z=a.pack.w;a.memory.w=a.p.w;S.team7[id]=a;
- }
+}
+@compute @workgroup_size(1) fn finishBuddy(){
+ let running=atomicLoad(&C[126])==4u;let dt=u.clock.x;
+ let manual=bitcast<i32>(atomicLoad(&C[125]));let healthy=atomicLoad(&C[127]);
+ for(var k=121u;k<128u;k++){atomicStore(&C[k],0u);}if(!running){return;}
  S.buddy=S.team7[0].p;S.buddyLook=S.team7[0].look;S.allyAim=S.team7[0].aim;S.buddyShot.w=S.team7[0].aim.w;S.rescue.x=S.team7[0].flags.y;S.rescue.y=S.team7[0].vital.x;S.rescue.z=S.team7[0].vital.z;
  S.squad7.x=f32(healthy);if(u.run.x>5.0&&manual>=0){S.mission5.y=1.0;S.mission5.z=f32(manual);S.rescue.y=S.team7[u32(manual)].vital.x;}else if(u.run.x<=5.0&&S.mission5.y==1.0){S.rescue.y=S.team7[u32(S.mission5.z)].vital.x;}
  if(S.player7.x>0.0){S.player7.x=max(0.0,S.player7.x-dt);S.player7.z+=dt;if(S.player7.x==0.0||(healthy==0u&&S.player7.z>2.0)){S.goal.w=2.0;}}
@@ -4342,6 +4353,8 @@ function buildComputeBindings(){
  bindings.aim3=[zA,zB].map(z=>bg(compute.aim3,[[0,U],[1,S],[2,O],[3,z],[4,Props],[7,W],[8,Fracture]]));
  bindings.bullet3=[zA,zB].map(z=>bg(compute.bullet3,[[0,U],[1,S],[2,O],[3,z],[4,Props],[5,C],[6,Events],[7,W],[8,Fracture]]));
  bindings.buddy=[zA,zB].map(z=>bg(compute.buddy,[[0,U],[1,S],[2,C],[3,O],[4,z],[5,Props],[6,zHeads]]));
+ bindings.buddyBegin=bg(compute.buddyBegin,[[0,U],[1,S],[2,C]]);
+ bindings.buddyFinish=bg(compute.buddyFinish,[[0,U],[1,S],[2,C]]);
  bindings.squadNav7=bg(compute.squadNav7,[[0,U],[1,S],[2,O],[3,Props],[4,C]]);
  bindings.doors7=[zA,zB].map(z=>bg(compute.doors7,[[0,U],[1,S],[2,C],[3,Props],[4,z],[5,zHeads],[6,Events]]));
  bindings.crowd=[[zA,zB],[zB,zA]].map(([a,b])=>bg(compute.crowd,[[0,U],[1,a],[2,b],[3,zHeads],[4,O],[5,C]]));
@@ -4374,7 +4387,7 @@ function buildComputeBindings(){
  bindings.faceFinalize=bg(compute.faceFinalize,[[1,C],[2,faceArgs]]);
 }
 
-function pass(enc,name,binding,count,extra={}){const p=enc.beginComputePass({label:name,...extra});p.setPipeline(compute[name]);p.setBindGroup(0,binding);p.dispatchWorkgroups(Math.max(1,count));p.end();}
+function pass(enc,name,binding,count,extra={}){if(name==='buddy'){const p=enc.beginComputePass({label:name,...extra});for(const [pipe,group,reps] of [[compute.buddyBegin,bindings.buddyBegin,1],[compute.buddy,binding,3],[compute.buddyFinish,bindings.buddyFinish,1]]){p.setPipeline(pipe);p.setBindGroup(0,group);for(let i=0;i<reps;i++)p.dispatchWorkgroups(1);}p.end();return;}const p=enc.beginComputePass({label:name,...extra});p.setPipeline(compute[name]);p.setBindGroup(0,binding);p.dispatchWorkgroups(Math.max(1,count));p.end();}
 function clearParticles(){if(!device||!pA)return;const e=device.createCommandEncoder();e.clearBuffer(pA);e.clearBuffer(pB);e.clearBuffer(pHeads);device.queue.submit([e.finish()]);}
 function relaxNav(enc,iterations,first,lastBatch){
  const p=enc.beginComputePass({label:'clearance-aware flow-field relaxation',...stamp(6,lastBatch?7:null)});
@@ -5301,7 +5314,9 @@ const startupCompute93=[
  ['wreckBoxes8',()=>wreckBoxes8Shader,'update'],
  ['aim3',()=>aim3Shader,'update'],
  ['boxes',()=>boxesShader,'build'],
- ['buddy',()=>buddyShader,'update'],
+ ['buddyBegin',()=>buddyShader,'beginBuddy'],
+ ['buddy',()=>buddyShader,'stepBuddy'],
+ ['buddyFinish',()=>buddyShader,'finishBuddy'],
  ['squadNav7',()=>squadNav7Shader,'update'],
  ['doors7',()=>doors7Shader,'update'],
  ['crowd',()=>crowdShader,'update'],
@@ -5388,7 +5403,7 @@ async function main(){
  await startup93.run('canvas','Preparing the game screen...',()=>{context=canvas.getContext('webgpu');initHud2d30();if(!context)throw new Error('Could not create GPUCanvasContext.');context.configure({device,format,alphaMode:'opaque'});});
  await startup93.run('buffers','Allocating game buffers and uploading the font...',()=>{
  U=buf('uniforms',400,GPUBufferUsage.UNIFORM|GPUBufferUsage.COPY_DST);
- C=storage('counters',512);if(params.get('buddyloop')==='runtime'&&C.size<384)throw new Error('Runtime Buddy loop requires at least 96 counters');S=storage('GPU player and weapons',STATE_FLOATS107*4);
+ C=storage('counters',512);S=storage('GPU player and weapons',STATE_FLOATS107*4);
  zA=storage('zombies A',MAX_Z*ZOMBIE_BYTES13);zB=storage('zombies B',MAX_Z*ZOMBIE_BYTES13);
  pA=storage('particles A',MAX_P*64);pB=storage('particles B',MAX_P*64);
  // reset() uploads the seeded world before the first simulation dispatch.
